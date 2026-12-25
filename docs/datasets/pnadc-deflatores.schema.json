@@ -1,0 +1,39 @@
+{
+  "fonte": "ibge-microdados",
+  "dataset": "pnadc-deflatores",
+  "gerado_em": "2026-12-25T03:48:46+00:00",
+  "particoes": [],
+  "colunas": [
+    {
+      "nome": "ano",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "trimestre_movel",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_uf",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "deflator_habitual",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "deflator_efetivo",
+      "tipos": [
+        "double"
+      ]
+    }
+  ],
+  "arquivos": 1
+}

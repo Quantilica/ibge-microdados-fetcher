@@ -1,0 +1,1653 @@
+# Contrato de colunas do dataset ibge-microdados/pnadc-trimestral-pesos: pesos replicados da PNAD Contínua trimestral (200 por pessoa).
+# Lido por ibge_microdados_fetcher.lake.contrato(). Gerado por
+# scripts/gerar_contratos.py a partir do input e do dicionário oficiais
+# (Dicionario_e_input_*.zip) e revisto à mão.
+# As linhas estão na mesma ordem do dataset pnadc-trimestral; a chave da pessoa no
+# trimestre é (codigo_upa, numero_selecao_domicilio, painel, numero_ordem_pessoa).
+# colunas_extras = "erro": uma variável nova no leiaute derruba a conversão em
+# vez de sumir (a quebra de leiaute tem de ser vista e declarada).
+
+[dataset]
+id = "pnadc-trimestral-pesos"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_upa"
+nome_na_fonte = ["upa"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Unidade Primária de Amostragem (UPA). Período: 1º tri/2012 - atual. Categorias: UF (2) + Número Sequencial (6) + DV (1)."
+
+[[coluna]]
+nome = "numero_selecao_domicilio"
+nome_na_fonte = ["v1008"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Número de seleção do domicílio. Período: 1º tri/2012 - atual. Categorias: 01 a 14 = Número do domicílio."
+
+[[coluna]]
+nome = "painel"
+nome_na_fonte = ["v1014"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Painel. Período: 1º tri/2012 - atual. Categorias: 01 a 99 = Grupo de amostra."
+
+[[coluna]]
+nome = "numero_ordem_pessoa"
+nome_na_fonte = ["v2003"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Número de ordem. Quesito 3. Período: 1º tri/2012 - atual. Categorias: 01 a 30 = ."
+
+[[coluna]]
+nome = "peso_replicado_001"
+nome_na_fonte = ["v1028001"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_002"
+nome_na_fonte = ["v1028002"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_003"
+nome_na_fonte = ["v1028003"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_004"
+nome_na_fonte = ["v1028004"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_005"
+nome_na_fonte = ["v1028005"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_006"
+nome_na_fonte = ["v1028006"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_007"
+nome_na_fonte = ["v1028007"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_008"
+nome_na_fonte = ["v1028008"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_009"
+nome_na_fonte = ["v1028009"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_010"
+nome_na_fonte = ["v1028010"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_011"
+nome_na_fonte = ["v1028011"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_012"
+nome_na_fonte = ["v1028012"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_013"
+nome_na_fonte = ["v1028013"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_014"
+nome_na_fonte = ["v1028014"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_015"
+nome_na_fonte = ["v1028015"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_016"
+nome_na_fonte = ["v1028016"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_017"
+nome_na_fonte = ["v1028017"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_018"
+nome_na_fonte = ["v1028018"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_019"
+nome_na_fonte = ["v1028019"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_020"
+nome_na_fonte = ["v1028020"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_021"
+nome_na_fonte = ["v1028021"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_022"
+nome_na_fonte = ["v1028022"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_023"
+nome_na_fonte = ["v1028023"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_024"
+nome_na_fonte = ["v1028024"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_025"
+nome_na_fonte = ["v1028025"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_026"
+nome_na_fonte = ["v1028026"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_027"
+nome_na_fonte = ["v1028027"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_028"
+nome_na_fonte = ["v1028028"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_029"
+nome_na_fonte = ["v1028029"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_030"
+nome_na_fonte = ["v1028030"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_031"
+nome_na_fonte = ["v1028031"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_032"
+nome_na_fonte = ["v1028032"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_033"
+nome_na_fonte = ["v1028033"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_034"
+nome_na_fonte = ["v1028034"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_035"
+nome_na_fonte = ["v1028035"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_036"
+nome_na_fonte = ["v1028036"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_037"
+nome_na_fonte = ["v1028037"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_038"
+nome_na_fonte = ["v1028038"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_039"
+nome_na_fonte = ["v1028039"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_040"
+nome_na_fonte = ["v1028040"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_041"
+nome_na_fonte = ["v1028041"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_042"
+nome_na_fonte = ["v1028042"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_043"
+nome_na_fonte = ["v1028043"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_044"
+nome_na_fonte = ["v1028044"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_045"
+nome_na_fonte = ["v1028045"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_046"
+nome_na_fonte = ["v1028046"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_047"
+nome_na_fonte = ["v1028047"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_048"
+nome_na_fonte = ["v1028048"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_049"
+nome_na_fonte = ["v1028049"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_050"
+nome_na_fonte = ["v1028050"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_051"
+nome_na_fonte = ["v1028051"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_052"
+nome_na_fonte = ["v1028052"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_053"
+nome_na_fonte = ["v1028053"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_054"
+nome_na_fonte = ["v1028054"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_055"
+nome_na_fonte = ["v1028055"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_056"
+nome_na_fonte = ["v1028056"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_057"
+nome_na_fonte = ["v1028057"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_058"
+nome_na_fonte = ["v1028058"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_059"
+nome_na_fonte = ["v1028059"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_060"
+nome_na_fonte = ["v1028060"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_061"
+nome_na_fonte = ["v1028061"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_062"
+nome_na_fonte = ["v1028062"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_063"
+nome_na_fonte = ["v1028063"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_064"
+nome_na_fonte = ["v1028064"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_065"
+nome_na_fonte = ["v1028065"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_066"
+nome_na_fonte = ["v1028066"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_067"
+nome_na_fonte = ["v1028067"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_068"
+nome_na_fonte = ["v1028068"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_069"
+nome_na_fonte = ["v1028069"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_070"
+nome_na_fonte = ["v1028070"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_071"
+nome_na_fonte = ["v1028071"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_072"
+nome_na_fonte = ["v1028072"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_073"
+nome_na_fonte = ["v1028073"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_074"
+nome_na_fonte = ["v1028074"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_075"
+nome_na_fonte = ["v1028075"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_076"
+nome_na_fonte = ["v1028076"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_077"
+nome_na_fonte = ["v1028077"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_078"
+nome_na_fonte = ["v1028078"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_079"
+nome_na_fonte = ["v1028079"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_080"
+nome_na_fonte = ["v1028080"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_081"
+nome_na_fonte = ["v1028081"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_082"
+nome_na_fonte = ["v1028082"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_083"
+nome_na_fonte = ["v1028083"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_084"
+nome_na_fonte = ["v1028084"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_085"
+nome_na_fonte = ["v1028085"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_086"
+nome_na_fonte = ["v1028086"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_087"
+nome_na_fonte = ["v1028087"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_088"
+nome_na_fonte = ["v1028088"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_089"
+nome_na_fonte = ["v1028089"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_090"
+nome_na_fonte = ["v1028090"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_091"
+nome_na_fonte = ["v1028091"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_092"
+nome_na_fonte = ["v1028092"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_093"
+nome_na_fonte = ["v1028093"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_094"
+nome_na_fonte = ["v1028094"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_095"
+nome_na_fonte = ["v1028095"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_096"
+nome_na_fonte = ["v1028096"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_097"
+nome_na_fonte = ["v1028097"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_098"
+nome_na_fonte = ["v1028098"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_099"
+nome_na_fonte = ["v1028099"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_100"
+nome_na_fonte = ["v1028100"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_101"
+nome_na_fonte = ["v1028101"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_102"
+nome_na_fonte = ["v1028102"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_103"
+nome_na_fonte = ["v1028103"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_104"
+nome_na_fonte = ["v1028104"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_105"
+nome_na_fonte = ["v1028105"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_106"
+nome_na_fonte = ["v1028106"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_107"
+nome_na_fonte = ["v1028107"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_108"
+nome_na_fonte = ["v1028108"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_109"
+nome_na_fonte = ["v1028109"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_110"
+nome_na_fonte = ["v1028110"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_111"
+nome_na_fonte = ["v1028111"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_112"
+nome_na_fonte = ["v1028112"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_113"
+nome_na_fonte = ["v1028113"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_114"
+nome_na_fonte = ["v1028114"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_115"
+nome_na_fonte = ["v1028115"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_116"
+nome_na_fonte = ["v1028116"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_117"
+nome_na_fonte = ["v1028117"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_118"
+nome_na_fonte = ["v1028118"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_119"
+nome_na_fonte = ["v1028119"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_120"
+nome_na_fonte = ["v1028120"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_121"
+nome_na_fonte = ["v1028121"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_122"
+nome_na_fonte = ["v1028122"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_123"
+nome_na_fonte = ["v1028123"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_124"
+nome_na_fonte = ["v1028124"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_125"
+nome_na_fonte = ["v1028125"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_126"
+nome_na_fonte = ["v1028126"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_127"
+nome_na_fonte = ["v1028127"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_128"
+nome_na_fonte = ["v1028128"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_129"
+nome_na_fonte = ["v1028129"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_130"
+nome_na_fonte = ["v1028130"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_131"
+nome_na_fonte = ["v1028131"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_132"
+nome_na_fonte = ["v1028132"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_133"
+nome_na_fonte = ["v1028133"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_134"
+nome_na_fonte = ["v1028134"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_135"
+nome_na_fonte = ["v1028135"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_136"
+nome_na_fonte = ["v1028136"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_137"
+nome_na_fonte = ["v1028137"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_138"
+nome_na_fonte = ["v1028138"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_139"
+nome_na_fonte = ["v1028139"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_140"
+nome_na_fonte = ["v1028140"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_141"
+nome_na_fonte = ["v1028141"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_142"
+nome_na_fonte = ["v1028142"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_143"
+nome_na_fonte = ["v1028143"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_144"
+nome_na_fonte = ["v1028144"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_145"
+nome_na_fonte = ["v1028145"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_146"
+nome_na_fonte = ["v1028146"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_147"
+nome_na_fonte = ["v1028147"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_148"
+nome_na_fonte = ["v1028148"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_149"
+nome_na_fonte = ["v1028149"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_150"
+nome_na_fonte = ["v1028150"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_151"
+nome_na_fonte = ["v1028151"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_152"
+nome_na_fonte = ["v1028152"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_153"
+nome_na_fonte = ["v1028153"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_154"
+nome_na_fonte = ["v1028154"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_155"
+nome_na_fonte = ["v1028155"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_156"
+nome_na_fonte = ["v1028156"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_157"
+nome_na_fonte = ["v1028157"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_158"
+nome_na_fonte = ["v1028158"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_159"
+nome_na_fonte = ["v1028159"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_160"
+nome_na_fonte = ["v1028160"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_161"
+nome_na_fonte = ["v1028161"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_162"
+nome_na_fonte = ["v1028162"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_163"
+nome_na_fonte = ["v1028163"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_164"
+nome_na_fonte = ["v1028164"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_165"
+nome_na_fonte = ["v1028165"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_166"
+nome_na_fonte = ["v1028166"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_167"
+nome_na_fonte = ["v1028167"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_168"
+nome_na_fonte = ["v1028168"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_169"
+nome_na_fonte = ["v1028169"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_170"
+nome_na_fonte = ["v1028170"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_171"
+nome_na_fonte = ["v1028171"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_172"
+nome_na_fonte = ["v1028172"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_173"
+nome_na_fonte = ["v1028173"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_174"
+nome_na_fonte = ["v1028174"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_175"
+nome_na_fonte = ["v1028175"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_176"
+nome_na_fonte = ["v1028176"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_177"
+nome_na_fonte = ["v1028177"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_178"
+nome_na_fonte = ["v1028178"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_179"
+nome_na_fonte = ["v1028179"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_180"
+nome_na_fonte = ["v1028180"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_181"
+nome_na_fonte = ["v1028181"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_182"
+nome_na_fonte = ["v1028182"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_183"
+nome_na_fonte = ["v1028183"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_184"
+nome_na_fonte = ["v1028184"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_185"
+nome_na_fonte = ["v1028185"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_186"
+nome_na_fonte = ["v1028186"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_187"
+nome_na_fonte = ["v1028187"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_188"
+nome_na_fonte = ["v1028188"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_189"
+nome_na_fonte = ["v1028189"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_190"
+nome_na_fonte = ["v1028190"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_191"
+nome_na_fonte = ["v1028191"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_192"
+nome_na_fonte = ["v1028192"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_193"
+nome_na_fonte = ["v1028193"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_194"
+nome_na_fonte = ["v1028194"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_195"
+nome_na_fonte = ["v1028195"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_196"
+nome_na_fonte = ["v1028196"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_197"
+nome_na_fonte = ["v1028197"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_198"
+nome_na_fonte = ["v1028198"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_199"
+nome_na_fonte = ["v1028199"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_replicado_200"
+nome_na_fonte = ["v1028200"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso replicado do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."

@@ -1,0 +1,1938 @@
+# Contrato de colunas do dataset ibge-microdados/pnadc-trimestral: PNAD Contínua trimestral, uma linha por pessoa (220 variáveis).
+# Lido por ibge_microdados_fetcher.lake.contrato(). Gerado por
+# scripts/gerar_contratos.py a partir do input e do dicionário oficiais
+# (Dicionario_e_input_*.zip) e revisto à mão.
+# `ano` e o trimestre vêm também do nome do arquivo (partições ano= e trimestre=);
+# `ano` é descartado pelo escritor quando coincide com a partição.
+# colunas_extras = "erro": uma variável nova no leiaute derruba a conversão em
+# vez de sumir (a quebra de leiaute tem de ser vista e declarada).
+
+[dataset]
+id = "pnadc-trimestral"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["ano"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Ano de referência. Período: 1º tri/2012 - atual."
+
+[[coluna]]
+nome = "numero_trimestre"
+nome_na_fonte = ["trimestre"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Trimestre de referência. Período: 1º tri/2012 - atual. Categorias: 1 a 4 = Número do trimestre (1 a 4)."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["uf"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Unidade da Federação. Período: 1º tri/2012 - atual. 27 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "codigo_municipio_capital"
+nome_na_fonte = ["capital"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Município da Capital. Período: 1º tri/2012 - atual. 27 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "codigo_regiao_metropolitana"
+nome_na_fonte = ["rm_ride"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Região Metropolitana e Região Administrativa Integrada de Desenvolvimento. Período: 1º tri/2012 - atual. 21 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "codigo_upa"
+nome_na_fonte = ["upa"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Unidade Primária de Amostragem (UPA). Período: 1º tri/2012 - atual. Categorias: UF (2) + Número Sequencial (6) + DV (1)."
+
+[[coluna]]
+nome = "codigo_estrato"
+nome_na_fonte = ["estrato"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Variável ESTRATO da PNAD Contínua. Período: 1º tri/2012 - atual. Categorias: As 2 primeiras posições representam o código da Unidade da Federação."
+
+[[coluna]]
+nome = "numero_selecao_domicilio"
+nome_na_fonte = ["v1008"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Número de seleção do domicílio. Período: 1º tri/2012 - atual. Categorias: 01 a 14 = Número do domicílio."
+
+[[coluna]]
+nome = "painel"
+nome_na_fonte = ["v1014"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Painel. Período: 1º tri/2012 - atual. Categorias: 01 a 99 = Grupo de amostra."
+
+[[coluna]]
+nome = "numero_entrevista_domicilio"
+nome_na_fonte = ["v1016"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Número da entrevista no domicílio. Período: 1º tri/2012 - atual. Categorias: 1 a 5 = Número da entrevista (1 a 5)."
+
+[[coluna]]
+nome = "situacao_domicilio"
+nome_na_fonte = ["v1022"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Situação do domicílio. Período: 1º tri/2012 - atual. Categorias: 1 = Urbana; 2 = Rural."
+
+[[coluna]]
+nome = "tipo_area"
+nome_na_fonte = ["v1023"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Tipo de área. Período: 1º tri/2012 - atual. Categorias: 1 = Capital; 2 = Resto da RM (Região Metropolitana, excluindo a capital); 3 = Resto da RIDE (Região Integrada de Desenvolvimento Econômico, excluindo a capital); 4 = Resto da UF (Unidade da Federação, excluindo a região metropolitana e a RIDE)."
+
+[[coluna]]
+nome = "peso_sem_calibracao"
+nome_na_fonte = ["v1027"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista sem calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_com_calibracao"
+nome_na_fonte = ["v1028"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "projecao_populacao_niveis_geograficos"
+nome_na_fonte = ["v1029"]
+tipo = "int64"
+obrigatoria = false
+descricao = "Projeção da população por níveis geográficos. Período: 1º tri/2012 - atual. Categorias: Projeção da população do trimestre por níveis geográficos (referência: mês do meio)."
+
+[[coluna]]
+nome = "projecao_populacao_sexo_idade"
+nome_na_fonte = ["v1033"]
+tipo = "int64"
+obrigatoria = false
+descricao = "Projeção da população por sexo e idade. Período: 1º tri/2012 - atual. Categorias: Projeção da população do trimestre por sexo e idade (referência: mês do meio)."
+
+[[coluna]]
+nome = "dominio_projecao_geografico"
+nome_na_fonte = ["posest"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Domínios de projeção geográficos. Período: 1º tri/2012 - atual. Categorias: As 2 primeiras posições representam o código da Unidade da Federação e a última, o tipo de área. UF(2) + V1023(1)."
+
+[[coluna]]
+nome = "dominio_projecao_sexo_idade"
+nome_na_fonte = ["posest_sxi"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Domínios de projeção por sexo e idade. Período: 1º tri/2012 - atual. Categorias: A primeira posição representa o sexo (1- Homens; 2-Mulheres) e as 2 últimas representam os grupos etários. Sexo(1) + Idade(2)."
+
+[[coluna]]
+nome = "quantidade_pessoas_domicilio"
+nome_na_fonte = ["v2001"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Número de pessoas no domicílio. Quesito 1. Período: 1º tri/2012 - atual. Categorias: 01 a 30 = ."
+
+[[coluna]]
+nome = "numero_ordem_pessoa"
+nome_na_fonte = ["v2003"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Número de ordem. Quesito 3. Período: 1º tri/2012 - atual. Categorias: 01 a 30 = ."
+
+[[coluna]]
+nome = "condicao_no_domicilio"
+nome_na_fonte = ["v2005"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Condição no domicílio. Quesito 5. Período: 1º tri/2012 - atual. 19 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["v2007"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Sexo. Quesito 7. Período: 1º tri/2012 - atual. Categorias: 1 = Homem; 2 = Mulher."
+
+[[coluna]]
+nome = "dia_nascimento"
+nome_na_fonte = ["v2008"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Dia de nascimento. Quesito 8. Período: 1º tri/2012 - atual. Categorias: 01 a 31 = Dia de nascimento; 99 = Não informado."
+
+[[coluna]]
+nome = "mes_nascimento"
+nome_na_fonte = ["v20081"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Mês de nascimento. Quesito 8. Período: 1º tri/2012 - atual. Categorias: 01 a 12 = Mês; 99 = Não informado."
+
+[[coluna]]
+nome = "ano_nascimento"
+nome_na_fonte = ["v20082"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Ano de nascimento. Quesito 8. Período: 1º tri/2012 - atual. Categorias: Ano de referência menos 130 até ano de referência = Ano; 9999 = Não informado."
+
+[[coluna]]
+nome = "idade_anos"
+nome_na_fonte = ["v2009"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Idade do morador na data de referência. Quesito 9. Período: 1º tri/2012 - atual. Categorias: 0 a 130 = Idade (em anos)."
+
+[[coluna]]
+nome = "cor_ou_raca"
+nome_na_fonte = ["v2010"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Cor ou raça. Quesito 10. Período: 1º tri/2012 - atual. Categorias: 1 = Branca; 2 = Preta; 3 = Amarela; 4 = Parda; 5 = Indígena; 9 = Ignorado."
+
+[[coluna]]
+nome = "sabe_ler_escrever"
+nome_na_fonte = ["v3001"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "... sabe ler e escrever. Quesito 1. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "frequenta_escola"
+nome_na_fonte = ["v3002"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "... frequenta escola. Quesito 2. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "rede_escola_frequentada"
+nome_na_fonte = ["v3002a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "A escola que ... frequenta é de. Quesito 2A. Período: 4º tri/2015 - atual. Categorias: 1 = Rede privada; 2 = Rede pública; Não aplicável."
+
+[[coluna]]
+nome = "v3003_curso_frequenta"
+nome_na_fonte = ["v3003"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual é o curso que ... frequenta. Quesito 3. Período: 1º tri/2012 - 3º tri/2015. Categorias: 01 = Pré-escolar (maternal e jardim de infância); 02 = Alfabetização de jovens e adultos; 03 = Regular do ensino fundamental; 04 = Educação de jovens e adultos (EJA) ou supletivo do ensino fundamental; 05 = Regular do ensino médio; 06 = Educação de jovens e adultos (EJA) ou supletivo do ensino médio; 07 = Superior - graduação; 08 = Mestrado; 09 = Doutorado; Não aplicável."
+
+[[coluna]]
+nome = "curso_frequentado"
+nome_na_fonte = ["v3003a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual é o curso que ... frequenta. Quesito 3A. Período: 4º tri/2015 - atual. Categorias: 01 = Creche (disponível apenas no questionário anual de educação); 02 = Pré-escola; 03 = Alfabetização de jovens e adultos; 04 = Regular do ensino fundamental; 05 = Educação de jovens e adultos (EJA) do ensino fundamental; 06 = Regular do ensino médio; 07 = Educação de jovens e adultos (EJA) do ensino médio; 08 = Superior - graduação; 09 = Especialização de nível superior; 10 = Mestrado; 11 = Doutorado; Não aplicável."
+
+[[coluna]]
+nome = "v3004_duracao_curso_frequenta"
+nome_na_fonte = ["v3004"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "A duração deste curso que ... frequenta é de:. Quesito 4. Período: 1º tri/2012 - 4º tri/2017. Categorias: 1 = 8 anos; 2 = 9 anos; Não aplicável."
+
+[[coluna]]
+nome = "v3005_curso_frequenta_seriado"
+nome_na_fonte = ["v3005"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Este curso que ... frequenta é seriado. Quesito 5. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v3005a_curso_frequenta_organizado"
+nome_na_fonte = ["v3005a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Esse curso que .... frequenta é organizado em:. Quesito 5A. Período: 4º tri/2015 - atual. Categorias: 1 = Períodos semestrais; 2 = Anos; 3 = Outra forma; Não aplicável."
+
+[[coluna]]
+nome = "ano_serie_frequentado"
+nome_na_fonte = ["v3006"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual é o ano/série/semestre que ... frequenta. Quesito 6. Período: 1º tri/2012 - atual. 14 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "v3006a_etapa_ensino_fundamental_frequenta"
+nome_na_fonte = ["v3006a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual é a etapa do ensino fundamental que ... frequenta. Quesito 6a. Período: 1º tri/2018 - atual. Categorias: 1 = Anos iniciais (primeiro segmento); 2 = Anos finais (segundo segmento); Não aplicável."
+
+[[coluna]]
+nome = "v3007_ja_concluiu_algum_outro_curso"
+nome_na_fonte = ["v3007"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "... já concluiu algum outro curso de graduação. Quesito 7. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v3008_anteriormente_frequentou_escola"
+nome_na_fonte = ["v3008"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Anteriormente ... frequentou escola. Quesito 8. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v3009_curso_mais_elevado_frequentou_anteriormente"
+nome_na_fonte = ["v3009"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o curso mais elevado que ... frequentou anteriormente. Quesito 9. Período: 1º tri/2012 - 3º tri/2015. 13 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "curso_mais_elevado_frequentado_anteriormente"
+nome_na_fonte = ["v3009a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o curso mais elevado que ... frequentou anteriormente. Quesito 9A. Período: 4º tri/2015 - atual. 16 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "v3010_duracao_curso_frequentou_anteriormente"
+nome_na_fonte = ["v3010"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "A duração deste curso que ... frequentou anteriormente era de:. Quesito 10. Período: 1º tri/2012 - atual. Categorias: 1 = 8 anos; 2 = 9 anos; Não aplicável."
+
+[[coluna]]
+nome = "v3011_curso_frequentou_anteriormente_seriado"
+nome_na_fonte = ["v3011"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Este curso que ... frequentou anteriormente era seriado. Quesito 11. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v3011a_curso_frequentou_organizado"
+nome_na_fonte = ["v3011a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Esse curso que .... frequentou era organizado em:. Quesito 11A. Período: 4º tri/2015 - atual. Categorias: 1 = Períodos semestrais; 2 = Anos; 3 = Outra forma; Não aplicável."
+
+[[coluna]]
+nome = "v3012_concluiu_aprovacao_pelo_menos_primeira"
+nome_na_fonte = ["v3012"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "... concluiu com aprovação, pelo menos a primeira série deste curso que frequentou anteriormente. Quesito 12. Período: 1º tri/2012 - atual. Categorias: 1 = Concluiu; 2 = Não concluiu; 3 = Curso não classificado em séries ou anos; Não aplicável."
+
+[[coluna]]
+nome = "ultimo_ano_serie_concluido"
+nome_na_fonte = ["v3013"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o último ano/série/semestre que ... concluiu com aprovação, neste curso que frequentou anteriormente. Quesito 13. Período: 1º tri/2012 - atual. 13 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "v3013a_etapa_ensino_fundamental_frequentou"
+nome_na_fonte = ["v3013a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi a etapa de ensino fundamental que ... frequentou. Quesito 13a. Período: 1º tri/2018 - atual. Categorias: 1 = Anos iniciais (primeiro segmento); 2 = Anos finais (segundo segmento); Não aplicável."
+
+[[coluna]]
+nome = "v3013b_concluiu_anos_iniciais_curso_frequentou"
+nome_na_fonte = ["v3013b"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "... Concluiu os anos iniciais deste curso que frequentou anteriormente. Quesito 13b. Período: 1º tri/2018 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "concluiu_curso_frequentado_anteriormente"
+nome_na_fonte = ["v3014"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "... concluiu este curso que frequentou anteriormente. Quesito 14. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4001_trabalhou_estagiou_durante_pelo_menos"
+nome_na_fonte = ["v4001"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), ... trabalhou ou estagiou, durante pelo menos 1 hora, em alguma atividade remunerada em dinheiro. Quesito 1. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4002_trabalhou_estagiou_durante_pelo_menos"
+nome_na_fonte = ["v4002"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), ... trabalhou ou estagiou, durante pelo menos 1 hora, em alguma atividade remunerada em produtos, mercadorias, moradia, alimentação, etc. Quesito 2. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4003_algum_bico_trabalhou_alguma_atividade"
+nome_na_fonte = ["v4003"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), ... fez algum bico ou trabalhou em alguma atividade ocasional remunerada durante pelo menos 1 hora. Quesito 3. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4004_ajudou_durante_pelo_menos_1"
+nome_na_fonte = ["v4004"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), ... ajudou durante pelo menos 1 hora, sem receber pagamento, no trabalho remunerado de algum morador do domicílio ou de parente. Quesito 4. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4005_algum_trabalho_remunerado_estava_temporariamente"
+nome_na_fonte = ["v4005"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), ... tinha algum trabalho remunerado do qual estava temporariamente afastado. Quesito 5. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4006_motivo_estava_afastado_trabalho"
+nome_na_fonte = ["v4006"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a .... (semana de referência), por que motivo ... estava afastado desse trabalho. Quesito 6. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Férias, folga ou jornada de trabalho variável; 2 = Licença maternidade; 3 = Licença remunerada por motivo de doença ou acidente da própria pessoa; 4 = Outro tipo de licença remunerada (estudo, paternidade, casamento, licença prêmio, etc.); 5 = Afastamento do próprio negócio/empresa por motivo de gestação, doença, acidente, etc., sem ser remunerado por instituto de previdência; 6 = Fatores ocasionais (tempo, paralisação nos serviços de transportes, etc.); 7 = Greve ou paralisação; 8 = Outro motivo; Não aplicável."
+
+[[coluna]]
+nome = "v4006a_motivo_estava_afastado_trabalho"
+nome_na_fonte = ["v4006a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a .... (semana de referência), por que motivo ... estava afastado desse trabalho. Quesito 6A. Período: 4º tri/2015 - atual. Categorias: 1 = Férias, folga ou jornada de trabalho variável; 2 = Licença maternidade ou paternidade; 3 = Licença remunerada por motivo de saúde ou acidente da própria pessoa; 4 = Outro tipo de licença remunerada (estudo, casamento, licença prêmio, etc.); 5 = Afastamento do próprio negócio/empresa por motivo de gestação, doença, acidente, etc., sem ser remunerado por instituto de previdência; 6 = Fatores ocasionais (tempo, paralisação nos serviços de transportes, etc.); 7 = Outro motivo; Não aplicável."
+
+[[coluna]]
+nome = "v4007_durante_tempo_afastamento_continuou_receber"
+nome_na_fonte = ["v4007"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Durante o tempo de afastamento, ... continuou a receber ao menos uma parte do pagamento. Quesito 7. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4008_ultimo_quanto_tempo_estava_afastado"
+nome_na_fonte = ["v4008"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Em .../.../...(último dia da semana de referência), fazia quanto tempo que ... estava afastado desse trabalho. Quesito 8. Período: 1º tri/2012 - atual. Categorias: 1 = Menos de 1 mês; 2 = De 1 mês a menos de 1 ano; 3 = De 1 ano a menos de 2 anos; 4 = 2 anos ou mais; Não aplicável."
+
+[[coluna]]
+nome = "v40081_tempo_estava_afastado_1_mes"
+nome_na_fonte = ["v40081"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Tempo que estava afastado (De 1 mês a menos de 1 ano). Quesito 8. Período: 1º tri/2012 - atual. Categorias: 01 a 11 = 01 a 11 meses; Não aplicável."
+
+[[coluna]]
+nome = "v40082_tempo_estava_afastado_1_ano"
+nome_na_fonte = ["v40082"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Tempo que estava afastado (De 1 ano a menos de 2 anos). Quesito 8. Período: 1º tri/2012 - atual. Categorias: 00 a 11 = 00 a 11 meses; Não aplicável."
+
+[[coluna]]
+nome = "v40083_tempo_estava_afastado_02_anos"
+nome_na_fonte = ["v40083"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Tempo que estava afastado (de 02 anos a 98 anos). Quesito 8. Período: 1º tri/2012 - atual. Categorias: 02 a 98 = 02 anos ou mais; Não aplicável."
+
+[[coluna]]
+nome = "quantidade_trabalhos"
+nome_na_fonte = ["v4009"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Quantos trabalhos ... tinha na semana de ... a ... (semana de referência . Quesito 9. Período: 1º tri/2012 - atual. Categorias: 1 = Um; 2 = Dois; 3 = Três ou mais; Não aplicável."
+
+[[coluna]]
+nome = "codigo_ocupacao_trabalho_principal"
+nome_na_fonte = ["v4010"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Código da ocupação (cargo ou função). Quesito 10. Período: 1º tri/2012 - atual. Categorias: código = Ver \"Composição dos Grupamentos Ocupacionais\" e \"Classificação de Ocupações para as Pesquisas Domiciliares – COD\" em ANEXO de Notas Metodológicas; Não aplicável."
+
+[[coluna]]
+nome = "v4012_trabalho"
+nome_na_fonte = ["v4012"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Nesse trabalho, ... era:. Quesito 12. Período: 1º tri/2012 - atual. Categorias: 1 = Trabalhador doméstico; 2 = Militar do exército, da marinha, da aeronáutica, da polícia militar ou do corpo de bombeiros militar; 3 = Empregado do setor privado; 4 = Empregado do setor público (inclusive empresas de economia mista); 5 = Empregador; 6 = Conta própria; 7 = Trabalhador familiar não remunerado; Não aplicável."
+
+[[coluna]]
+nome = "v40121_trabalhador_nao_remunerado"
+nome_na_fonte = ["v40121"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Trabalhador não remunerado. Quesito 12. Período: 1º tri/2012 - atual. Categorias: 1 = Em ajuda a conta própria ou empregador; 2 = Em ajuda a empregado; 3 = Em ajuda a trabalhador doméstico; Não aplicável."
+
+[[coluna]]
+nome = "codigo_atividade_trabalho_principal"
+nome_na_fonte = ["v4013"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Código da principal atividade desse negócio/empresa. Quesito 13. Período: 1º tri/2012 - atual. Categorias: código = Ver \"Composição dos Grupamentos de Atividade\" e “Relação de Códigos de Atividades” da CNAE-Domiciliar em ANEXO de Notas Metodológicas; Não aplicável."
+
+[[coluna]]
+nome = "v40132_secao_atividade"
+nome_na_fonte = ["v40132"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual a seção da atividade. Quesito 13. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Agricultura, pecuária silvicultura, exploração florestal, pesca ou aquicultura; 2 = Outra atividade, inclusive as atividades de apoio à agricultura, pecuária, silvicultura, exploração florestal, pesca ou aquicultura.; Não aplicável."
+
+[[coluna]]
+nome = "v40132a_secao_atividade"
+nome_na_fonte = ["v40132a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual a seção da atividade. Quesito 13. Período: 4º tri/2015 - atual. Categorias: 1 = Agricultura, pecuária silvicultura, exploração florestal, pesca ou aquicultura e atividades de apoio à agricultura, pecuária, silvicultura, exploração florestal, pesca ou aquicultura.; 2 = Outra atividade; Não aplicável."
+
+[[coluna]]
+nome = "v4014_trabalho_area"
+nome_na_fonte = ["v4014"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Esse trabalho era na área:. Quesito 14. Período: 1º tri/2012 - atual. Categorias: 1 = Federal; 2 = Estadual; 3 = Municipal; Não aplicável."
+
+[[coluna]]
+nome = "v4015_teve_ajuda_trabalho_pelo_menos"
+nome_na_fonte = ["v4015"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), ... teve ajuda, nesse trabalho, de pelo menos um trabalhador não remunerado que era membro do domicílio ou parente. Quesito 15. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v40151_quantos_trabalhadores_nao_remunerados"
+nome_na_fonte = ["v40151"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Quantos trabalhadores não remunerados . Quesito 15. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 = 1 a 5 trabalhadores não remunerados; 2 = 6 a 10 trabalhadores não remunerados; 3 = 11 ou mais trabalhadores não remunerados; Não aplicável."
+
+[[coluna]]
+nome = "v401511_1_5_trabalhadores_nao_remunerados"
+nome_na_fonte = ["v401511"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "1 a 5 trabalhadores não remunerados. Quesito 15. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 a 5 = 1 a 5 trabalhadores não remunerados; Não aplicável."
+
+[[coluna]]
+nome = "v401512_6_10_trabalhadores_nao_remunerados"
+nome_na_fonte = ["v401512"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "6 a 10 trabalhadores não remunerados. Quesito 15. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 06 a 10 = 06 a 10 trabalhadores não remunerados; Não aplicável."
+
+[[coluna]]
+nome = "v4016_quantos_empregados_trabalhavam_negocio_empresa"
+nome_na_fonte = ["v4016"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), quantos empregados trabalhavam nesse negócio/empresa que ... tinha . Quesito 16. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 = 1 a 5 empregados; 2 = 6 a 10 empregados; 3 = 11 a 50 empregados; 4 = 51 ou mais empregados; Não aplicável."
+
+[[coluna]]
+nome = "v40161_1_5_empregados"
+nome_na_fonte = ["v40161"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "1 a 5 empregados. Quesito 16. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 a 5 = 1 a 5 empregados; Não aplicável."
+
+[[coluna]]
+nome = "v40162_6_10_empregados"
+nome_na_fonte = ["v40162"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "6 a 10 empregados. Quesito 16. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 06 a 10 = 06 a 10 empregados; Não aplicável."
+
+[[coluna]]
+nome = "v40163_11_50_empregados"
+nome_na_fonte = ["v40163"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "11 a 50 empregados. Quesito 16. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 11 a 50 = 11 a 50 empregados; Não aplicável."
+
+[[coluna]]
+nome = "v4017_pelo_menos_socio_trabalhava_negocio"
+nome_na_fonte = ["v4017"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), ... tinha pelo menos um sócio que trabalhava nesse negócio/empresa . Quesito 17. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v40171_quantos"
+nome_na_fonte = ["v40171"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Quantos. Quesito 17. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 = 1 a 5 sócios; 2 = 6 ou mais sócios; Não aplicável."
+
+[[coluna]]
+nome = "v401711_1_5_socios"
+nome_na_fonte = ["v401711"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "1 a 5 sócios. Quesito 17. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 a 5 = 1 a 5 sócios; Não aplicável."
+
+[[coluna]]
+nome = "v4018_contando_quantas_pessoas_trabalhavam_negocio"
+nome_na_fonte = ["v4018"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), contando com ... , quantas pessoas trabalhavam nesse negócio/empresa . Quesito 18. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 = 1 a 5 pessoas; 2 = 6 a 10 pessoas; 3 = 11 a 50 pessoas; 4 = 51 ou mais pessoas; Não aplicável."
+
+[[coluna]]
+nome = "v40181_1_5_pessoas"
+nome_na_fonte = ["v40181"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "1 a 5 pessoas. Quesito 18. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 1 a 5 = 1 a 5 pessoas; Não aplicável."
+
+[[coluna]]
+nome = "v40182_6_10_pessoas"
+nome_na_fonte = ["v40182"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "6 a 10 pessoas. Quesito 18. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 06 a 10 = 06 a 10 pessoas; Não aplicável."
+
+[[coluna]]
+nome = "v40183_11_50_pessoas"
+nome_na_fonte = ["v40183"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "11 a 50 pessoas. Quesito 18. Período: 1º tri/2012 - 3º tri/2015 e 3º tri/2016 - atual. Categorias: 11 a 50 = 11 a 50 pessoas; Não aplicável."
+
+[[coluna]]
+nome = "v4019_negocio_empresa_registrado_cadastro_nacional"
+nome_na_fonte = ["v4019"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Esse negócio/empresa era registrado no Cadastro Nacional da Pessoa Jurídica - CNPJ. Quesito 19. Período: 4º tri/2015 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4020_tipo_local_funcionava_negocio_empresa"
+nome_na_fonte = ["v4020"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Em que tipo de local funcionava esse negócio/empresa . Quesito 20. Período: 1º tri/2018 - atual. Categorias: 1 = Em loja, escritório, galpão, etc.; 2 = Em fazenda, sítio, granja, chácara, etc.; 3 = Não tinha estabelecimento para funcionar; Não aplicável."
+
+[[coluna]]
+nome = "v4021_exercia_trabalho_estabelecimento_negocio_empresa"
+nome_na_fonte = ["v4021"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "... exercia normalmente o trabalho em estabelecimento desse negócio/empresa . Quesito 21. Período: 1º tri/2018 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4022_entao_onde_exercia_trabalho"
+nome_na_fonte = ["v4022"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Então onde ... exercia normalmente esse trabalho . Quesito 22. Período: 1º tri/2018 - atual. Categorias: 1 = Em estabelecimento de outro négocio/empresa; 2 = Em local designado pelo empregador, cliente ou freguês; 3 = Em domicílio de empregador, patrão, sócio ou freguês; 4 = No domicílio de residência, em local exclusivo para o desempenho da atividade; 5 = No domicílio de residência, sem local exclusivo para o desempenho da atividade; 6 = Em veículo automotor (táxi, ônibus, caminhão, automóvel, embarcação, etc.); 7 = Em via ou área pública (rua, rio, manguezal, mata pública, praça, praia etc.); 8 = Em outro local, especifique; Não aplicável."
+
+[[coluna]]
+nome = "v4024_30_prestava_servico_domestico_mais"
+nome_na_fonte = ["v4024"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "No período de ... a ... (período de referência de 30 dias) ... prestava serviço doméstico em mais de um domicílio . Quesito 24. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4025_trabalho_contratado_como_empregado_temporario"
+nome_na_fonte = ["v4025"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Nesse trabalho, ... era contratado(a) como empregado temporário . Quesito 25. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4026_contratado_somente_pessoa_responsavel_pelo"
+nome_na_fonte = ["v4026"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência), ... era contratado(a) somente por pessoa responsável pelo negócio/empresa em que trabalhava . Quesito 26. Período: 1º tri/2017 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4027_contratado_somente_intermediario_empresa_empreiteira"
+nome_na_fonte = ["v4027"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Na semana de ... a ... (semana de referência) era contratado(a) somente por intermediário (empresa empreiteira, empreiteiro, \"gato\", etc.) . Quesito 27. Período: 1º tri/2017 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4028_trabalho_servidor_publico_estatutario_federal"
+nome_na_fonte = ["v4028"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Nesse trabalho, ... era servidor público estatutário (federal, estadual ou municipal) . Quesito 28. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "carteira_trabalho_assinada"
+nome_na_fonte = ["v4029"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Nesse trabalho, ... tinha carteira de trabalho assinada . Quesito 29. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "contribuinte_previdencia_trabalho_principal"
+nome_na_fonte = ["v4032"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Era contribuinte de instituto de previdência por esse trabalho . Quesito 32. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4033_rendimento_bruto_mensal_trabalho_variavel"
+nome_na_fonte = ["v4033"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual era o rendimento bruto mensal que ... recebia/fazia normalmente nesse trabalho? (variável auxiliar). Quesito 33. Período: 1º tri/2012 - atual. Categorias: 1 = Indica se o quesito foi respondido; Não aplicável."
+
+[[coluna]]
+nome = "v40331_trabalho_rendimento_retirada_dinheiro"
+nome_na_fonte = ["v40331"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebia/fazia normalmente nesse trabalho rendimento/retirada em dinheiro. Quesito 33. Período: 1º tri/2012 - atual. Categorias: 1 = Em dinheiro; Não ou não aplicável."
+
+[[coluna]]
+nome = "v403311_numero_faixa_rendimento_retirada_dinheiro"
+nome_na_fonte = ["v403311"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em dinheiro. Quesito 33. Período: 1º tri/2012 - atual. Categorias: 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_habitual_dinheiro_trabalho_principal"
+nome_na_fonte = ["v403312"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Qual era o rendimento bruto/retirada mensal que ... recebia/fazia normalmente nesse trabalho ? (valor em dinheiro). Quesito 33. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "v40332_trabalho_rendimento_retirada_produtos_mercadorias"
+nome_na_fonte = ["v40332"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebia/fazia normalmente nesse trabalho rendimento/retirada em produtos e mercadorias . Quesito 33. Período: 1º tri/2012 - atual. Categorias: 2 = Em produtos ou mercadorias; Não ou não aplicável."
+
+[[coluna]]
+nome = "v403321_numero_faixa_rendimento_retirada_produtos"
+nome_na_fonte = ["v403321"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em produtos e mercadorias. Quesito 33. Período: 1º tri/2012 - atual. Categorias: 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_habitual_produtos_trabalho_principal"
+nome_na_fonte = ["v403322"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Qual era o rendimento bruto/retirada mensal que ... recebia/fazia normalmente nesse trabalho ? (valor estimado dos produtos ou mercadorias). Quesito 33. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "v40333_trabalho_rendimento_retirada_somente_beneficios"
+nome_na_fonte = ["v40333"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebia/fazia normalmente nesse trabalho rendimento/retirada somente em benefícios . Quesito 33. Período: 1º tri/2012 - atual. Categorias: 3 = Em benefícios; Não ou não aplicável."
+
+[[coluna]]
+nome = "v403331_tipo_rendimento_retirada_beneficios_trabalho"
+nome_na_fonte = ["v403331"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Tipo de rendimento/retirada em benefícios que recebia/fazia nesse trabalho. Quesito 33. Período: 2º tri/2016 - atual. Categorias: 1 = Pessoa recebendo somente em beneficios, exceto aprendizado; 2 = Aprendiz ou estagiário recebendo em aprendizado e outros beneficios; 3 = Aprendiz ou estagiário recebendo somente em aprendizado; Não aplicável."
+
+[[coluna]]
+nome = "v4034_rendimento_bruto_recebeu_trabalho_mes"
+nome_na_fonte = ["v4034"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o rendimento bruto que ... recebeu/fez nesse trabalho, no mês de referência? (variável auxiliar). Quesito 34. Período: 1º tri/2012 - atual. Categorias: 1 = Indica se o quesito foi respondido; Não aplicável."
+
+[[coluna]]
+nome = "v40341_recebeu_trabalho_rendimento_retirada_dinheiro"
+nome_na_fonte = ["v40341"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebeu/fez nesse trabalho rendimento/retirada em dinheiro no mês de referência. Quesito 34. Período: 1º tri/2012 - atual. Categorias: 1 = Em dinheiro; Não ou não aplicável."
+
+[[coluna]]
+nome = "v403411_numero_faixa_rendimento_retirada_dinheiro"
+nome_na_fonte = ["v403411"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em dinheiro. Quesito 34. Período: 1º tri/2012 - atual. Categorias: 0 = 0.0; 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_efetivo_dinheiro_trabalho_principal"
+nome_na_fonte = ["v403412"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Qual foi o rendimento bruto/retirada que ... recebeu/fez nesse trabalho, no mês de referência ? (valor em dinheiro). Quesito 34. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não ou não aplicável."
+
+[[coluna]]
+nome = "v40342_recebeu_trabalho_mes_rendimento_retirada"
+nome_na_fonte = ["v40342"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebeu/fez nesse trabalho no mês de referencia, rendimento/retirada em produtos e mercadorias. Quesito 34. Período: 1º tri/2012 - atual. Categorias: 2 = Em produtos ou mercadorias; Não ou não aplicável."
+
+[[coluna]]
+nome = "v403421_numero_faixa_rendimento_retirada_produtos"
+nome_na_fonte = ["v403421"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em produtos e mercadorias. Quesito 34. Período: 1º tri/2012 - atual. Categorias: 0 = 0.0; 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_efetivo_produtos_trabalho_principal"
+nome_na_fonte = ["v403422"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Qual foi o rendimento bruto/retirada que ... recebeu/fez nesse trabalho, no mês de referência ? (valor estimado dos produtos ou mercadorias). Quesito 34. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "horas_habituais_trabalho_principal"
+nome_na_fonte = ["v4039"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Quantas horas ... trabalhava normalmente, por semana, nesse trabalho principal. Quesito 39. Período: 1º tri/2012 - atual. Categorias: 001 a 120 = Horas; Não aplicável."
+
+[[coluna]]
+nome = "horas_efetivas_trabalho_principal"
+nome_na_fonte = ["v4039c"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Quantas horas ... trabalhou efetivamente na semana de referência nesse trabalho principal. Quesito 39C. Período: 4º tri/2015 - atual. Categorias: 000 a 120 = Horas; Não aplicável."
+
+[[coluna]]
+nome = "v4040_ate_ultimo_quanto_tempo_estava"
+nome_na_fonte = ["v4040"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Até o dia ... (último dia da semana de referência) fazia quanto tempo que ... estava nesse trabalho . Quesito 40. Período: 1º tri/2012 - atual. Categorias: 1 = Menos de 1 mês; 2 = De 1 mês a menos de 1 ano; 3 = De 1 ano a menos de 2 anos; 4 = 2 anos ou mais; Não aplicável."
+
+[[coluna]]
+nome = "v40401_quanto_tempo_estava_trabalho_1"
+nome_na_fonte = ["v40401"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Fazia quanto tempo que estava nesse trabalho (de 1 mês a menos de 1 ano). Quesito 40. Período: 1º tri/2012 - atual. Categorias: 01 a 11 = 01 mês a 11 meses; Não aplicável."
+
+[[coluna]]
+nome = "v40402_quanto_tempo_estava_trabalho_1"
+nome_na_fonte = ["v40402"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Fazia quanto tempo que estava nesse trabalho (de 1 ano a menos de 2 anos). Quesito 40. Período: 1º tri/2012 - atual. Categorias: 00 a 11 = 00 a 11 meses; Não aplicável."
+
+[[coluna]]
+nome = "v40403_quanto_tempo_estava_trabalho_2"
+nome_na_fonte = ["v40403"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Fazia quanto tempo estava nesse trabalho (2 anos ou mais). Quesito 40. Período: 1º tri/2012 - atual. Categorias: 02 a 98 = 2 anos ou mais; Não aplicável."
+
+[[coluna]]
+nome = "codigo_ocupacao_trabalho_secundario"
+nome_na_fonte = ["v4041"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Código da ocupação (cargo ou função). Quesito 41. Período: 1º tri/2012 - atual. Categorias: código = Ver \"Classificação nacional de ocupações para pesquisas domiciliares (COD) 2010\"; Não aplicável."
+
+[[coluna]]
+nome = "v4043_trabalho_secundario"
+nome_na_fonte = ["v4043"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Nesse trabalho secundário, ... era. Quesito 43. Período: 1º tri/2012 - atual. Categorias: 1 = Trabalhador doméstico; 2 = Militar do exército, da marinha, da aeronáutica, da polícia militar ou do corpo de bombeiros militar; 3 = Empregado do setor privado; 4 = Empregado do setor público (inclusive empresas de economia mista); 5 = Empregador; 6 = Conta própria; 7 = Trabalhador não remunerado em ajuda a membro do domicílio ou parente; Não aplicável."
+
+[[coluna]]
+nome = "v40431_trabalhador_familiar_nao_remunerado"
+nome_na_fonte = ["v40431"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Trabalhador familiar não remunerado. Quesito 43. Período: 1º tri/2012 - atual. Categorias: 1 = Em ajuda a conta própria ou empregador; 2 = Em ajuda a empregado; 3 = Em ajuda a trabalhador doméstico; Não aplicável."
+
+[[coluna]]
+nome = "codigo_atividade_trabalho_secundario"
+nome_na_fonte = ["v4044"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Código da principal atividade desse negócio/empresa. Quesito 44. Período: 1º tri/2012 - atual. Categorias: código = Ver \"Composição dos Grupamentos de Atividade\" e “Relação de Códigos de Atividades” da CNAE-Domiciliar; Não aplicável."
+
+[[coluna]]
+nome = "v4045_trabalho_area"
+nome_na_fonte = ["v4045"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Esse trabalho era na área. Quesito 45. Período: 1º tri/2012 - atual. Categorias: 1 = Federal; 2 = Estadual; 3 = Municipal; Não aplicável."
+
+[[coluna]]
+nome = "v4046_negocio_empresa_registrado_cadastro_nacional"
+nome_na_fonte = ["v4046"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Esse negócio/empresa era registrado no Cadastro Nacional da Pessoa Jurídica - CNPJ. Quesito 46. Período: 4º tri/2015 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4047_trabalho_secundario_funcionario_publico_estatutario"
+nome_na_fonte = ["v4047"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Nesse trabalho secundário era funcionário público estatutário (federal, estadual ou municipal). Quesito 47. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4048_trabalho_secundario_carteira_trabalho_assinada"
+nome_na_fonte = ["v4048"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Nesse trabalho secundário tinha carteira de trabalho assinada. Quesito 48. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4049_contribuinte_instituto_previdencia_trabalho_secundario"
+nome_na_fonte = ["v4049"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Era contribuinte de instituto de previdência por esse trabalho secundário. Quesito 49. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4050_rendimento_bruto_mensal_trabalho_secundario"
+nome_na_fonte = ["v4050"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual era o rendimento bruto mensal que ... recebia/fazia normalmente nesse trabalho secundário? (variável auxiliar). Quesito 50. Período: 1º tri/2012 - atual. Categorias: 1 = Indica se o quesito foi respondido; Não aplicável."
+
+[[coluna]]
+nome = "v40501_trabalho_secundario_rendimento_retirada_dinheiro"
+nome_na_fonte = ["v40501"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebia/fazia normalmente nesse trabalho secundário rendimento/retirada em dinheiro. Quesito 50. Período: 1º tri/2012 - atual. Categorias: 1 = Em dinheiro; Não ou não aplicável."
+
+[[coluna]]
+nome = "v405011_numero_faixa_rendimento_retirada_dinheiro"
+nome_na_fonte = ["v405011"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em dinheiro. Quesito 50. Período: 1º tri/2012 - atual. Categorias: 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_habitual_dinheiro_trabalho_secundario"
+nome_na_fonte = ["v405012"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Valor em dinheiro do rendimento mensal que recebia normalmente nesse trabalho secundário. Quesito 50. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "v40502_trabalho_secundario_rendimento_retirada_produtos"
+nome_na_fonte = ["v40502"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebia/fazia normalmente nesse trabalho secundário rendimento/retirada em produtos e mercadorias. Quesito 50. Período: 1º tri/2012 - atual. Categorias: 2 = Em produtos ou mercadorias; Não ou não aplicável."
+
+[[coluna]]
+nome = "v405021_numero_faixa_rendimento_retirada_produtos"
+nome_na_fonte = ["v405021"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em produtos e mercadorias. Quesito 50. Período: 1º tri/2012 - atual. Categorias: 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_habitual_produtos_trabalho_secundario"
+nome_na_fonte = ["v405022"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Valor estimado dos produtos e mercadorias que recebia normalmente nesse trabalho secundário. Quesito 50. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "v40503_trabalho_secundario_rendimento_retirada_somente"
+nome_na_fonte = ["v40503"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebia/fazia normalmente nesse trabalho secundário rendimento/retirada somente em benefícios. Quesito 50. Período: 1º tri/2012 - atual. Categorias: 3 = Em benefícios; Não ou não aplicável."
+
+[[coluna]]
+nome = "v405031_tipo_rendimento_retirada_beneficios_trabalho"
+nome_na_fonte = ["v405031"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Tipo de rendimento/retirada em benefícios que recebia/fazia nesse trabalho secundário. Quesito 50. Período: 2º tri/2016 - atual. Categorias: 1 = Pessoa recebendo somente em beneficios, exceto aprendizado; 2 = Aprendiz ou estagiário recebendo em aprendizado e outros beneficios; 3 = Aprendiz ou estagiário recebendo somente em aprendizado; Não aplicável."
+
+[[coluna]]
+nome = "v4051_rendimento_bruto_recebeu_trabalho_secundario"
+nome_na_fonte = ["v4051"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o rendimento bruto que ... recebeu/fez nesse trabalho secundário, no mês de referência? (variável auxiliar). Quesito 51. Período: 1º tri/2012 - atual. Categorias: 1 = Indica se o quesito foi respondido; Não aplicável."
+
+[[coluna]]
+nome = "v40511_recebeu_trabalho_secundario_rendimento_retirada"
+nome_na_fonte = ["v40511"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebeu/fez nesse trabalho secundário rendimento/retirada em dinheiro no mês de referência. Quesito 51. Período: 1º tri/2012 - atual. Categorias: 1 = Em dinheiro; Não ou não aplicável."
+
+[[coluna]]
+nome = "v405111_numero_faixa_rendimento_retirada_dinheiro"
+nome_na_fonte = ["v405111"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em dinheiro. Quesito 51. Período: 1º tri/2012 - atual. Categorias: 0 = 0.0; 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_efetivo_dinheiro_trabalho_secundario"
+nome_na_fonte = ["v405112"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Valor em dinheiro do rendimento mensal que recebeu nesse trabalho secundário no mês de referência. Quesito 51. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "v40512_recebeu_trabalho_secundario_mes_rendimento"
+nome_na_fonte = ["v40512"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebeu/fez nesse trabalho secundário no mês de referencia, rendimento/retirada em produtos e mercadorias. Quesito 51. Período: 1º tri/2012 - atual. Categorias: 2 = Produtos ou mercadorias; Não ou não aplicável."
+
+[[coluna]]
+nome = "v405121_numero_faixa_rendimento_retirada_produtos"
+nome_na_fonte = ["v405121"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em produtos e mercadorias. Quesito 51. Período: 1º tri/2012 - atual. Categorias: 0 = 0.0; 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_efetivo_produtos_trabalho_secundario"
+nome_na_fonte = ["v405122"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Valor estimado dos produtos e mercadorias que recebia recebeu nesse trabalho secundário no mês de referência. Quesito 51. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "horas_habituais_trabalho_secundario"
+nome_na_fonte = ["v4056"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Quantas horas ... trabalhava normalmente, por semana, nesse trabalho secundário. Quesito 56. Período: 1º tri/2012 - atual. Categorias: 001 a 120 = Horas; Não aplicável."
+
+[[coluna]]
+nome = "horas_efetivas_trabalho_secundario"
+nome_na_fonte = ["v4056c"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Quantas horas ... trabalhou efetivamente na semana de referência nesse trabalho secundário. Quesito 56C. Período: 4º tri/2015 - atual. Categorias: 000 a 120 = Horas; Não aplicável."
+
+[[coluna]]
+nome = "v4057_contribuinte_instituto_previdencia_s_outro"
+nome_na_fonte = ["v4057"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Era contribuinte de instituto de previdência por esse(s) outro(s) trabalho(s). Quesito 57. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4058_rendimento_bruto_mensal_s_outro"
+nome_na_fonte = ["v4058"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual era o rendimento bruto mensal que ... recebia/fazia normalmente nesse(s) outro(s) trabalho(s)? (variável auxiliar). Quesito 58. Período: 1º tri/2012 - atual. Categorias: 1 = Indica se o quesito foi respondido; Não aplicável."
+
+[[coluna]]
+nome = "v40581_s_outro_s_trabalho_s"
+nome_na_fonte = ["v40581"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebia/fazia normalmente nesse(s) outro(s) trabalho(s) rendimento/retirada em dinheiro. Quesito 58. Período: 1º tri/2012 - atual. Categorias: 1 = Em dinheiro; Não ou não aplicável."
+
+[[coluna]]
+nome = "v405811_numero_faixa_rendimento_retirada_dinheiro"
+nome_na_fonte = ["v405811"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em dinheiro. Quesito 58. Período: 1º tri/2012 - atual. Categorias: 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_habitual_dinheiro_outros_trabalhos"
+nome_na_fonte = ["v405812"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Valor em dinheiro do rendimento mensal que recebia normalmente nesse(s) outro(s) trabalho(s). Quesito 58. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "v40582_s_outro_s_trabalho_s"
+nome_na_fonte = ["v40582"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebia/fazia normalmente nesse(s) outro(s) trabalho(s) rendimento/retirada em produtos e mercadorias. Quesito 58. Período: 1º tri/2012 - atual. Categorias: 2 = Em produtos ou mercadorias; Não aplicável."
+
+[[coluna]]
+nome = "v405821_numero_faixa_rendimento_retirada_produtos"
+nome_na_fonte = ["v405821"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em produtos e mercadorias. Quesito 58. Período: 1º tri/2012 - atual. Categorias: 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_habitual_produtos_outros_trabalhos"
+nome_na_fonte = ["v405822"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Valor estimado do produtos e mercadorias que recebia normalmente nesse(s) outro(s) trabalho(s). Quesito 58. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "v40583_s_outro_s_trabalho_s"
+nome_na_fonte = ["v40583"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebia/fazia normalmente nesse(s) outro(s) trabalho(s) rendimento/retirada somente em benefícios. Quesito 58. Período: 1º tri/2012 - atual. Categorias: 3 = Em benefícios; Não aplicável."
+
+[[coluna]]
+nome = "v405831_tipo_rendimento_retirada_beneficios_s"
+nome_na_fonte = ["v405831"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Tipo de rendimento/retirada em benefícios que recebia/fazia nesse(s) outro(s) trabalho(s). Quesito 58. Período: 2º tri/2016 - atual. Categorias: 1 = Pessoa recebendo somente em beneficios, exceto aprendizado; 2 = Aprendiz ou estagiário recebendo em aprendizado e outros beneficios; 3 = Aprendiz ou estagiário recebendo somente em aprendizado; Não aplicável."
+
+[[coluna]]
+nome = "v40584_nao_remunerado_s_outro_s"
+nome_na_fonte = ["v40584"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Não remunerado nesse(s) outro(s) trabalho(s). Quesito 58. Período: 1º tri/2012 - atual. Categorias: 4 = Não remunerado; Não aplicável."
+
+[[coluna]]
+nome = "v4059_rendimento_bruto_recebeu_s_outro"
+nome_na_fonte = ["v4059"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o rendimento bruto que ... recebeu/fez nesse(s) outro(s) trabalho(s), no mês de referência? (variável auxiliar). Quesito 59. Período: 1º tri/2012 - atual. Categorias: 1 = Indica se o quesito foi respondido; Não aplicável."
+
+[[coluna]]
+nome = "v40591_recebeu_s_outro_s_trabalho"
+nome_na_fonte = ["v40591"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebeu/fez nesse(s) outro(s) trabalho(s) rendimento/retirada em dinheiro no mês de referência. Quesito 59. Período: 1º tri/2012 - atual. Categorias: 1 = Em dinheiro; Não ou não aplicável."
+
+[[coluna]]
+nome = "v405911_numero_faixa_rendimento_retirada_dinheiro"
+nome_na_fonte = ["v405911"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em dinheiro. Quesito 59. Período: 1º tri/2012 - atual. Categorias: 0 = 0.0; 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_efetivo_dinheiro_outros_trabalhos"
+nome_na_fonte = ["v405912"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Valor em dinheiro do rendimento mensal que recebeu nesse(s) outro(s) trabalho(s) no mês de referência. Quesito 59. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "v40592_recebeu_s_outro_s_trabalhos"
+nome_na_fonte = ["v40592"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Recebeu/fez nesse(s) outro(s) trabalhos no mês de referencia, rendimento/retirada em produtos e mercadorias. Quesito 59. Período: 1º tri/2012 - atual. Categorias: 2 = Em produtos ou mercadorias; Não aplicável."
+
+[[coluna]]
+nome = "v405921_numero_faixa_rendimento_retirada_produtos"
+nome_na_fonte = ["v405921"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número da faixa do rendimento/retirada em produtos e mercadorias. Quesito 59. Período: 1º tri/2012 - atual. Categorias: 0 = 0.0; 1 = 1 a [0,5SM]; 2 = [0,5SM]+1 a [1SM]; 3 = [1SM]+1 a [2SM]; 4 = [2SM]+1 a [3SM]; 5 = [3SM]+1 a [5SM]; 6 = [5SM]+1 a [10SM]; 7 = [10SM]+1 a [20SM]; 8 = [20SM]+1 ou mais; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_efetivo_produtos_outros_trabalhos"
+nome_na_fonte = ["v405922"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Valor estimado do produtos e mercadorias que recebia normalmente nesse(s) outro(s) trabalho(s) no mês de referência. Quesito 59. Período: 1º tri/2012 - atual. Categorias: valor em reais = R$; Não aplicável."
+
+[[coluna]]
+nome = "horas_habituais_outros_trabalhos"
+nome_na_fonte = ["v4062"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Quantas horas ... trabalhava normalmente, por semana, nesse(s) outro(s) trabalho(s). Quesito 62. Período: 1º tri/2012 - atual. Categorias: 001 a 120 = Horas; Não aplicável."
+
+[[coluna]]
+nome = "horas_efetivas_outros_trabalhos"
+nome_na_fonte = ["v4062c"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Quantas horas ... trabalhou efetivamente na semana de referência nesses outros trabalhos. Quesito 62C. Período: 4º tri/2015 - atual. Categorias: 000 a 120 = Horas; Não aplicável."
+
+[[coluna]]
+nome = "v4063_gostaria_trabalhar_mais_horas_soma"
+nome_na_fonte = ["v4063"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "... gostaria de trabalhar mais horas do que as ... (soma das horas declaradas nas variáveis VD4031, VD4032, VD4033) horas que efetivamente trabalhou no(s) trabalho(s) que tinha na semana de referência. Quesito 63. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4063a_gostaria_trabalhar_mais_horas_soma"
+nome_na_fonte = ["v4063a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "... gostaria de trabalhar mais horas do que as ... (soma das horas declaradas nos quesitos 39, 56 e 62) horas que normalmente trabalhava no(s) trabalho(s) que tinha na semana de referência. Quesito 63A. Período: 4º tri/2015 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4064_mes_estaria_disponivel_trabalhar_mais"
+nome_na_fonte = ["v4064"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "No mês de referência, ... estaria disponível para trabalhar mais do que as (soma das horas declaradas nas variáveis VD4031, VD4032, VD4033) horas que efetivamente trabalhou no(s) trabalho(s) que tinha na semana de referência. Quesito 64. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4064a_mes_estaria_disponivel_trabalhar_mais"
+nome_na_fonte = ["v4064a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "No mês de referência, ... estaria disponível para trabalhar mais do que as (soma das horas declaradas nos quesitos 39, 56 e 62) horas que normalmente trabalhava no(s) trabalho(s) que tinha na semana de referência. Quesito 64A. Período: 4º tri/2015 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4071_30_tomou_alguma_providencia_conseguir"
+nome_na_fonte = ["v4071"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "No período de ... a ... (período de referência de 30 dias), ... Tomou alguma providência para conseguir trabalho, seja um emprego ou um negócio próprio. Quesito 71. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4072_30_principal_providencia_tomou_conseguir"
+nome_na_fonte = ["v4072"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "No período de ... a ... (período de referência de 30 dias), qual foi a principal providência que ... tomou para conseguir trabalho. Quesito 72. Período: 1º tri/2012 - 3º tri/2015. Categorias: 01 = Entrou diretamente em contato com empregador (em fábrica, fazenda, mercado, loja ou outro local de trabalho); 02 = Fez ou inscreveu-se em concurso; 03 = Consultou agência privada ou sindicato; 04 = Consultou agência municipal, estadual ou o Sistema Nacional de Emprego (SINE); 05 = Colocou ou respondeu anúncio; 06 = Consultou parente, amigo ou colega; 07 = Buscou ajuda financeira para iniciar o próprio negócio; 08 = Procurou local, equipamento ou maquinário para iniciar o próprio negócio; 09 = Solicitou registro ou licença para iniciar o próprio negócio; 10 = Tomou outra providência; 11 = Não tomou providência efetiva; Não aplicável."
+
+[[coluna]]
+nome = "v4072a_30_principal_providencia_tomou_conseguir"
+nome_na_fonte = ["v4072a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "No período de ... a ... (período de referência de 30 dias), qual foi a principal providência que ... tomou para conseguir trabalho. Quesito 72A. Período: 4º tri/2015 - atual. Categorias: 1 = Entrou em contato com empregador (pessoalmente, por telefone, por email ou pelo portal da empresa, inclusive enviando currículo); 2 = Colocou ou respondeu anúncio de trabalho em jornal ou revista; 3 = Consultou ou inscreveu-se em agência de emprego privada ou sindicato; 4 = Consultou ou inscreveu-se em agência de emprego municipal, estadual ou no Sistema Nacional de Emprego (SINE); 5 = Fez ou inscreveu-se em concurso; 6 = Consultou parente, amigo ou colega; 7 = Tomou medida para iniciar o próprio negócio (recursos financeiros, local para instalação, equipamentos, legalização etc.); 8 = Tomou outra providência, especifique:; 9 = Não tomou providência efetiva; Não aplicável."
+
+[[coluna]]
+nome = "v4073_embora_nao_tenha_tomado_providencia"
+nome_na_fonte = ["v4073"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Embora não tenha tomado providência para conseguir trabalho, gostaria de ter trabalhado na semana de ... a ... (semana de referência) . Quesito 73. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4074_principal_motivo_nao_ter_tomado"
+nome_na_fonte = ["v4074"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o principal motivo de ... não ter tomado providência para conseguir trabalho no período de ... a ... (período de referência de 30 dias). Quesito 74. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Conseguiu proposta de trabalho para começar após a semana de referência; 2 = Aguardando resposta de medida tomada para conseguir trabalho; 3 = Desistiu de procurar por não conseguir encontrar trabalho; 4 = Acha que não vai encontrar trabalho por ser muito jovem ou muito idoso; 5 = Tinha que cuidar de filho(s), de outro(s) dependente(s) ou dos afazeres domésticos; 6 = Estudo; 7 = Incapacidade física, mental ou doença permanente; 8 = Outro motivo; Não aplicável."
+
+[[coluna]]
+nome = "v4074a_principal_motivo_nao_ter_tomado"
+nome_na_fonte = ["v4074a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o principal motivo de ... não ter tomado providência para conseguir trabalho no período de ... a ... (período de referência de 30 dias). Quesito 74A. Período: 4º tri/2015 - atual. Categorias: 01 = Conseguiu proposta de trabalho para começar após a semana de referência; 02 = Estava aguardando resposta de medida tomada para conseguir trabalho; 03 = Não conseguia trabalho adequado; 04 = Não tinha experiência profissional ou qualificação; 05 = Não conseguia trabalho por ser considerado muito jovem ou muito idoso; 06 = Não havia trabalho na localidade; 07 = Tinha que cuidar dos afazeres domésticos, do(s) filho(s) ou de outro(s) parente(s); 08 = Estava estudando (curso de qualquer tipo ou por conta própria); 09 = Por problema de saúde ou gravidez; 10 = Outro motivo, especifique; Não aplicável."
+
+[[coluna]]
+nome = "v4075a_quanto_tempo_depois_ultimo_ira"
+nome_na_fonte = ["v4075a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Quanto tempo depois de ... (último dia da semana de referência) irá começar esse trabalho que conseguiu. Quesito 75A. Período: 2º tri/2016 - atual. Categorias: 1 = Menos de 1 mês; 2 = De 1 mês a menos de 1 ano; 3 = 1 ano ou mais; Não aplicável."
+
+[[coluna]]
+nome = "v4075a1_numero_meses_comecar_trabalho_conseguiu"
+nome_na_fonte = ["v4075a1"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Número de meses para começar o trabalho que conseguiu. Quesito 75A. Período: 2º tri/2016 - atual. Categorias: 01 a 11 = 01 a 11 meses; Não aplicável."
+
+[[coluna]]
+nome = "v4076_ate_ultimo_quanto_tempo_estava"
+nome_na_fonte = ["v4076"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Até o dia ... (último dia da semana de referência), fazia quanto tempo que ... estava sem qualquer trabalho e tentando conseguir trabalho. Quesito 76. Período: 1º tri/2012 - atual. Categorias: 1 = Menos de 1 mês; 2 = De 1 mês a menos de 1 ano; 3 = De 1 ano a menos de 2 anos; 4 = 2 anos ou mais; Não aplicável."
+
+[[coluna]]
+nome = "v40761_quanto_tempo_vinha_procurando_trabalho"
+nome_na_fonte = ["v40761"]
+tipo = "int32"
+obrigatoria = false
+descricao = "fazia quanto tempo que vinha procurando trabalho (de 1 mês a menos de 1 ano). Quesito 76. Período: 1º tri/2012 - atual. Categorias: 01 a 11 = 01 a 11 meses; Não aplicável."
+
+[[coluna]]
+nome = "v40762_quanto_tempo_vinha_procurando_trabalho"
+nome_na_fonte = ["v40762"]
+tipo = "int32"
+obrigatoria = false
+descricao = "fazia quanto tempo que vinha procurando trabalho (de 1 ano a menos de 2 anos). Quesito 76. Período: 1º tri/2012 - atual. Categorias: 01 a 11 = 01 a 11 meses; Não aplicável."
+
+[[coluna]]
+nome = "v40763_quanto_tempo_vinha_procurando_trabalho"
+nome_na_fonte = ["v40763"]
+tipo = "int32"
+obrigatoria = false
+descricao = "fazia quanto tempo vinha procurando trabalho (2 anos ou mais). Quesito 76. Período: 1º tri/2012 - atual. Categorias: 02 a 98 = 2 anos ou mais; Não aplicável."
+
+[[coluna]]
+nome = "v4077_se_tivesse_conseguido_trabalho_poderia"
+nome_na_fonte = ["v4077"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Se tivesse conseguido um trabalho, ... poderia ter começado a trabalhar na semana de ... a ... (semana de referência). Quesito 77. Período: 1º tri/2012 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "v4078_principal_motivo_nao_querer_poder"
+nome_na_fonte = ["v4078"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o principal motivo para ... não querer(poder começar a) trabalhar na semana de ... a ... (semana de referência). Quesito 78. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Tinha que cuidar de filho(s), de outro(s) dependente(s) ou dos afazeres domésticos; 2 = Estudo; 3 = Incapacidade física, mental ou doença permanente; 4 = Aposentado ou idoso para trabalhar; 5 = Muito jovem para trabalhar; 6 = Não desejava trabalhar; 7 = Outro motivo; Não aplicável."
+
+[[coluna]]
+nome = "v4078a_principal_motivo_nao_querer_poder"
+nome_na_fonte = ["v4078a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Qual foi o principal motivo para ... não querer(poder começar a) trabalhar na semana de ... a ... (semana de referência). Quesito 78A. Período: 4º tri/2015 - atual. Categorias: 1 = Tinha que cuidar dos afazeres domésticos, do(s) filho(s) ou de outro(s) parente(s); 2 = Estava estudando (em curso de qualquer tipo ou por conta própria); 3 = Por problema de saúde ou gravidez; 4 = Por ser muito jovem ou muito idoso para trabalhar; 5 = Por não querer trabalhar; 6 = Outro motivo, especifique:; Não aplicável."
+
+[[coluna]]
+nome = "v4082_captacao_358_trabalhou_pelo_menos"
+nome_na_fonte = ["v4082"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "No período de captação de 358 dias, ... trabalhou por pelo menos 1 hora. Quesito 82. Período: 4º tri/2016 - atual. Categorias: 1 = Sim; 2 = Não; Não aplicável."
+
+[[coluna]]
+nome = "condicao_no_domicilio_agregada"
+nome_na_fonte = ["vd2002"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Condição no domicílio. Período: 1º tri/2012 - atual. 17 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "quantidade_componentes_domicilio"
+nome_na_fonte = ["vd2003"]
+tipo = "int32"
+obrigatoria = false
+descricao = "Número de componentes do domicílio (exclusive as pessoas cuja condição no domicílio era pensionista, empregado doméstico ou parente do empregado doméstico). Período: 1º tri/2012 - atual. Categorias: 01 a 30 = Pessoa(s)."
+
+[[coluna]]
+nome = "especie_unidade_domestica"
+nome_na_fonte = ["vd2004"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Espécie da unidade doméstica. Período: 1º tri/2012 - atual. Categorias: 1 = Unipessoal; 2 = Nuclear; 3 = Estendida; 4 = Composta."
+
+[[coluna]]
+nome = "faixa_etaria_calibracao"
+nome_na_fonte = ["vd2006"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Faixas etárias utilizadas no processo de calibração. Período: 1º tri/2012 - atual. 17 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "nivel_instrucao_mais_elevado"
+nome_na_fonte = ["vd3004"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Nível de instrução mais elevado alcançado (pessoas de 5 anos ou mais de idade) padronizado para o Ensino fundamental - SISTEMA DE 9 ANOS. Período: 1º tri/2012 - atual. Categorias: 1 = Sem instrução e menos de 1 ano de estudo; 2 = Fundamental incompleto ou equivalente; 3 = Fundamental completo ou equivalente; 4 = Médio incompleto ou equivalente; 5 = Médio completo ou equivalente; 6 = Superior incompleto ou equivalente; 7 = Superior completo; Não aplicável."
+
+[[coluna]]
+nome = "anos_de_estudo"
+nome_na_fonte = ["vd3005"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Anos de estudo (pessoas de 5 anos ou mais de idade) padronizado para o Ensino fundamental - SISTEMA DE 9 ANOS. Período: 1º tri/2012 - atual. 18 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "grupo_anos_de_estudo"
+nome_na_fonte = ["vd3006"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Grupos de anos de estudo (pessoas de 5 anos ou mais de idade) padronizado para o Ensino fundamental - SISTEMA DE 9 ANOS. Período: 1º tri/2012 - atual. Categorias: 1 = Sem instrução e menos de 1 ano de estudo; 2 = 1 a 4 anos de estudo; 3 = 5 a 8 anos de estudo; 4 = 9 a 11 anos de estudo; 5 = 12 a 15 anos de estudo; 6 = 16 anos ou mais de estudo; Não aplicável."
+
+[[coluna]]
+nome = "condicao_forca_de_trabalho"
+nome_na_fonte = ["vd4001"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Condição em relação à força de trabalho na semana de referência para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Pessoas na força de trabalho; 2 = Pessoas fora da força de trabalho; Não aplicável."
+
+[[coluna]]
+nome = "condicao_de_ocupacao"
+nome_na_fonte = ["vd4002"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Condição de ocupação na semana de referência para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Pessoas ocupadas; 2 = Pessoas desocupadas; Não aplicável."
+
+[[coluna]]
+nome = "forca_de_trabalho_potencial"
+nome_na_fonte = ["vd4003"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Força de trabalho potencial para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Pessoas fora da força de trabalho e na força de trabalho potencial; 2 = Pessoas fora da força de trabalho e fora da força de trabalho potencial; Não aplicável."
+
+[[coluna]]
+nome = "subocupacao_horas_efetivas"
+nome_na_fonte = ["vd4004"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Subocupação por insuficiência de horas efetivamente trabalhadas em todos os trabalhos. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Pessoas subocupadas; Não aplicável."
+
+[[coluna]]
+nome = "subocupacao_horas_habituais"
+nome_na_fonte = ["vd4004a"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Subocupação por insuficiência de horas habitualmente trabalhadas em todos os trabalhos. Período: 4º tri/2015 - atual. Categorias: 1 = Pessoas subocupadas; Não aplicável."
+
+[[coluna]]
+nome = "desalentado"
+nome_na_fonte = ["vd4005"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Pessoas desalentadas na semana de referência. Período: 1º tri/2012 - atual. Categorias: 1 = Pessoas desalentadas; Não aplicável."
+
+[[coluna]]
+nome = "posicao_ocupacao_trabalho_principal_agregada"
+nome_na_fonte = ["vd4007"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Posição na ocupação no trabalho principal da semana de referência para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Empregado (inclusive trabalhador doméstico); 2 = Empregador; 3 = Conta própria; 4 = Trabalhador familiar auxiliar; Não aplicável."
+
+[[coluna]]
+nome = "posicao_ocupacao_trabalho_principal"
+nome_na_fonte = ["vd4008"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Posição na ocupação no trabalho principal da semana de referência para pessoas de 14 anos ou mais de idade (com subcategorias de empregados). Período: 1º tri/2012 - atual. Categorias: 1 = Empregado no setor privado; 2 = Trabalhador doméstico; 3 = Empregado no setor público (inclusive servidor estatutário e militar); 4 = Empregador; 5 = Conta-própria; 6 = Trabalhador familiar auxiliar; Não aplicável."
+
+[[coluna]]
+nome = "posicao_ocupacao_categoria_emprego"
+nome_na_fonte = ["vd4009"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Posição na ocupação e categoria do emprego do trabalho principal da semana de referência para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Empregado no setor privado com carteira de trabalho assinada; 2 = Empregado no setor privado sem carteira de trabalho assinada; 3 = Trabalhador doméstico com carteira de trabalho assinada; 4 = Trabalhador doméstico sem carteira de trabalho assinada; 5 = Empregado no setor público com carteira de trabalho assinada; 6 = Empregado no setor público sem carteira de trabalho assinada; 7 = Militar e servidor estatutário; 8 = Empregador; 9 = Conta-própria; 10 = Trabalhador familiar auxiliar; Não aplicável."
+
+[[coluna]]
+nome = "grupamento_atividade_trabalho_principal"
+nome_na_fonte = ["vd4010"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Grupamentos de atividade principal do empreendimento do trabalho principal da semana de referência para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. 13 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "grupamento_ocupacional_trabalho_principal"
+nome_na_fonte = ["vd4011"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Grupamentos ocupacionais do trabalho principal da semana de referência para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Diretores e gerentes; 2 = Profissionais das ciências e intelectuais; 3 = Técnicos e profissionais de nível médio; 4 = Trabalhadores de apoio administrativo; 5 = Trabalhadores dos serviços, vendedores dos comércios e mercados; 6 = Trabalhadores qualificados da agropecuária, florestais, da caça e da pesca; 7 = Trabalhadores qualificados, operários e artesões da construção, das artes mecânicas e outros ofícios; 8 = Operadores de instalações e máquinas e montadores; 9 = Ocupações elementares; 10 = Membros das forças armadas, policiais e bombeiros militares; 11 = Ocupações maldefinidas; Não aplicável."
+
+[[coluna]]
+nome = "contribuicao_previdencia_qualquer_trabalho"
+nome_na_fonte = ["vd4012"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Contribuição para instituto de previdência em qualquer trabalho da semana de referência para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Contribuinte; 2 = Não contribuinte; Não aplicável."
+
+[[coluna]]
+nome = "faixa_horas_habituais_todos_trabalhos"
+nome_na_fonte = ["vd4013"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Faixa das horas habitualmente trabalhadas por semana em todos os trabalhos para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Até 14 horas; 2 = 15 a 39 horas; 3 = 40 a 44 horas; 4 = 45 a 48 horas; 5 = 49 horas ou mais; Não aplicável."
+
+[[coluna]]
+nome = "faixa_horas_efetivas_todos_trabalhos"
+nome_na_fonte = ["vd4014"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Faixa das horas efetivamente trabalhadas na semana de referência em todos os trabalhos para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Até 14 horas; 2 = 15 a 39 horas; 3 = 40 a 44 horas; 4 = 45 a 48 horas; 5 = 49 horas ou mais; Não aplicável."
+
+[[coluna]]
+nome = "tipo_remuneracao_habitual_trabalho_principal"
+nome_na_fonte = ["vd4015"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Tipo de remuneração habitualmente recebida no trabalho principal para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Remuneração em dinheiro, produtos ou mercadorias no trabalho principal; 2 = Remuneração em benefícios ou sem remuneração no trabalho principal; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_habitual_trabalho_principal"
+nome_na_fonte = ["vd4016"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Rendimento mensal habitual do trabalho principal para pessoas de 14 anos ou mais de idade (apenas para pessoas que receberam em dinheiro, produtos ou mercadorias no trabalho principal). Período: 1º tri/2012 - atual. Categorias: Valor = R$; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_efetivo_trabalho_principal"
+nome_na_fonte = ["vd4017"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Rendimento mensal efetivo do trabalho principal para pessoas de 14 anos ou mais de idade (apenas para pessoas que receberam em dinheiro, produtos ou mercadorias no trabalho principal). Período: 1º tri/2012 - atual. Categorias: Valor = R$; Não aplicável."
+
+[[coluna]]
+nome = "tipo_remuneracao_habitual_todos_trabalhos"
+nome_na_fonte = ["vd4018"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Tipo de remuneração habitualmente recebida em todos os trabalhos para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Remuneração em dinheiro, produtos ou mercadorias em pelo menos um dos trabalhos; 2 = Remuneração em benefícios ou sem remuneração em todos os trabalhos; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_habitual_todos_trabalhos"
+nome_na_fonte = ["vd4019"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Rendimento mensal habitual de todos os trabalhos para pessoas de 14 anos ou mais de idade (apenas para pessoas que receberam em dinheiro, produtos ou mercadorias em qualquer trabalho). Período: 1º tri/2012 - atual. Categorias: Valor = R$; Não aplicável."
+
+[[coluna]]
+nome = "valor_rendimento_efetivo_todos_trabalhos"
+nome_na_fonte = ["vd4020"]
+tipo = "decimal(12,2)"
+unidade = "R$"
+obrigatoria = false
+descricao = "Rendimento mensal efetivo de todos os trabalhos para pessoas de 14 anos ou mais de idade (apenas para pessoas que receberam em dinheiro, produtos ou mercadorias em qualquer trabalho). Período: 1º tri/2012 - atual. Categorias: Valor = R$; Não aplicável."
+
+[[coluna]]
+nome = "motivo_nao_procura_trabalho_vd4023"
+nome_na_fonte = ["vd4023"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Motivo pelo qual não procurou trabalho ou não gostaria de ter trabalhado ou não estava disponível para iniciar um trabalho. Período: 1º tri/2012 - 3º tri/2015. Categorias: 1 = Tinha que cuidar dos afazeres domésticos, do(s) filho(s) ou de outro(s) dependente(s); 2 = Estava estudando; 3 = Por incapacidade física, mental ou doença permanente; 4 = Por ser muito jovem ou muito idoso para trabalhar; 5 = Por não querer trabalhar; 6 = Por outro motivo; Não aplicável."
+
+[[coluna]]
+nome = "motivo_nao_procura_trabalho"
+nome_na_fonte = ["vd4030"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Motivo pelo qual não procurou trabalho ou não gostaria de ter trabalhado ou não estava disponível para iniciar um trabalho. Período: 4º tri/2015 - atual. Categorias: 1 = Tinha que cuidar dos afazeres domésticos, do(s) filho(s) ou de outro(s) parente(s); 2 = Estava estudando; 3 = Por problema de saúde ou gravidez; 4 = Por ser muito jovem ou muito idoso para trabalhar; 5 = Por não querer trabalhar; 6 = Por outro motivo; Não aplicável."
+
+[[coluna]]
+nome = "horas_habituais_todos_trabalhos"
+nome_na_fonte = ["vd4031"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Horas habitualmente trabalhadas por semana em todos os trabalhos para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 a 120 = ; Não se aplica."
+
+[[coluna]]
+nome = "horas_efetivas_trabalho_principal_derivada"
+nome_na_fonte = ["vd4032"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Horas efetivamente trabalhadas na semana de referência no trabalho principal para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - 3º tri/2015. Categorias: 0 a 120 = ; Não se aplica."
+
+[[coluna]]
+nome = "horas_efetivas_trabalho_secundario_derivada"
+nome_na_fonte = ["vd4033"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Horas efetivamente trabalhadas na semana de referência no trabalho secundário para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - 3º tri/2015. Categorias: 0 a 120 = ; Não se aplica."
+
+[[coluna]]
+nome = "horas_efetivas_outros_trabalhos_derivada"
+nome_na_fonte = ["vd4034"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Horas efetivamente trabalhadas na semana de referência nos outros trabalhos para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - 3º tri/2015. Categorias: 0 a 120 = ; Não se aplica."
+
+[[coluna]]
+nome = "horas_efetivas_todos_trabalhos"
+nome_na_fonte = ["vd4035"]
+tipo = "int32"
+unidade = "horas por semana"
+obrigatoria = false
+descricao = "Horas efetivamente trabalhadas na semana de referência em todos os trabalhos para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 0 a 120 = ; Não se aplica."
+
+[[coluna]]
+nome = "faixa_horas_habituais_trabalho_principal"
+nome_na_fonte = ["vd4036"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Faixa das horas habitualmente trabalhadas por semana no trabalho principal para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Até 14 horas; 2 = 15 a 39 horas; 3 = 40 a 44 horas; 4 = 45 a 48 horas; 5 = 49 horas ou mais; Não aplicável."
+
+[[coluna]]
+nome = "faixa_horas_efetivas_trabalho_principal"
+nome_na_fonte = ["vd4037"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Faixa das horas efetivamente trabalhadas na semana de referência no trabalho principal para pessoas de 14 anos ou mais de idade. Período: 1º tri/2012 - atual. Categorias: 1 = Até 14 horas; 2 = 15 a 39 horas; 3 = 40 a 44 horas; 4 = 45 a 48 horas; 5 = 49 horas ou mais; Não aplicável."

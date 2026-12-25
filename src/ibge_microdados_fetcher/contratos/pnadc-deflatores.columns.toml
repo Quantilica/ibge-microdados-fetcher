@@ -1,0 +1,53 @@
+# Contrato de colunas do dataset ibge-microdados/pnadc-deflatores: deflatores do
+# rendimento da PNAD Contínua trimestral, por trimestre móvel e UF (planilha .xls do
+# Deflatores.zip). Lido por ibge_microdados_fetcher.lake.contrato().
+# A planilha é cumulativa: cada publicação traz a série inteira (2012 em diante), então
+# o ZIP novo substitui o Parquet inteiro (sem partição).
+# colunas_extras = "erro": uma coluna nova na planilha derruba a conversão.
+
+[dataset]
+id = "pnadc-deflatores"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["Ano"]
+tipo = "int32"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Ano do trimestre móvel (o ano do primeiro dos três meses)."
+
+[[coluna]]
+nome = "trimestre_movel"
+nome_na_fonte = ["trim"]
+tipo = "string"
+limpeza = "aparar"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Trimestre móvel de referência, como os três meses separados por hífen (`01-02-03` é janeiro a março; `12-01-02` cruza o ano)."
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["UF"]
+tipo = "string"
+limpeza = "aparar"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código IBGE da Unidade da Federação (2 dígitos), como na PNAD Contínua."
+
+[[coluna]]
+nome = "deflator_habitual"
+nome_na_fonte = ["Habitual"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = true
+descricao = "Deflator do rendimento habitual: multiplica o rendimento nominal para levá-lo a reais do trimestre-base da série (1,0 no último trimestre móvel publicado)."
+
+[[coluna]]
+nome = "deflator_efetivo"
+nome_na_fonte = ["Efetivo"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = true
+descricao = "Deflator do rendimento efetivo: multiplica o rendimento nominal para levá-lo a reais do trimestre-base da série."

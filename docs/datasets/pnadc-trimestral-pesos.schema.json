@@ -1,0 +1,1236 @@
+{
+  "fonte": "ibge-microdados",
+  "dataset": "pnadc-trimestral-pesos",
+  "gerado_em": "2026-12-25T03:48:46+00:00",
+  "particoes": [
+    "ano",
+    "trimestre"
+  ],
+  "colunas": [
+    {
+      "nome": "codigo_upa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_selecao_domicilio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "painel",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_ordem_pessoa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "peso_replicado_001",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_002",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_003",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_004",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_005",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_006",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_007",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_008",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_009",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_010",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_011",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_012",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_013",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_014",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_015",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_016",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_017",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_018",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_019",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_020",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_021",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_022",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_023",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_024",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_025",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_026",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_027",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_028",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_029",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_030",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_031",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_032",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_033",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_034",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_035",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_036",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_037",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_038",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_039",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_040",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_041",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_042",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_043",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_044",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_045",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_046",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_047",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_048",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_049",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_050",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_051",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_052",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_053",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_054",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_055",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_056",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_057",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_058",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_059",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_060",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_061",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_062",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_063",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_064",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_065",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_066",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_067",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_068",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_069",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_070",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_071",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_072",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_073",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_074",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_075",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_076",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_077",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_078",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_079",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_080",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_081",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_082",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_083",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_084",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_085",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_086",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_087",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_088",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_089",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_090",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_091",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_092",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_093",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_094",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_095",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_096",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_097",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_098",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_099",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_100",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_101",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_102",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_103",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_104",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_105",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_106",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_107",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_108",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_109",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_110",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_111",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_112",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_113",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_114",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_115",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_116",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_117",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_118",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_119",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_120",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_121",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_122",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_123",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_124",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_125",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_126",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_127",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_128",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_129",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_130",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_131",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_132",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_133",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_134",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_135",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_136",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_137",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_138",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_139",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_140",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_141",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_142",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_143",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_144",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_145",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_146",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_147",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_148",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_149",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_150",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_151",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_152",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_153",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_154",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_155",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_156",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_157",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_158",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_159",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_160",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_161",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_162",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_163",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_164",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_165",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_166",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_167",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_168",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_169",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_170",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_171",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_172",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_173",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_174",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_175",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_176",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_177",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_178",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_179",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_180",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_181",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_182",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_183",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_184",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_185",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_186",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_187",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_188",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_189",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_190",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_191",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_192",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_193",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_194",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_195",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_196",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_197",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_198",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_199",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_replicado_200",
+      "tipos": [
+        "double"
+      ]
+    }
+  ],
+  "arquivos": 1
+}

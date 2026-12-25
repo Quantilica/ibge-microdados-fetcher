@@ -1,0 +1,1326 @@
+{
+  "fonte": "ibge-microdados",
+  "dataset": "pnadc-trimestral",
+  "gerado_em": "2026-12-25T03:48:46+00:00",
+  "particoes": [
+    "ano",
+    "trimestre"
+  ],
+  "colunas": [
+    {
+      "nome": "numero_trimestre",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_uf",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_municipio_capital",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_regiao_metropolitana",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_upa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_estrato",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_selecao_domicilio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "painel",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_entrevista_domicilio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "situacao_domicilio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_area",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "peso_sem_calibracao",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_com_calibracao",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "projecao_populacao_niveis_geograficos",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "projecao_populacao_sexo_idade",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "dominio_projecao_geografico",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "dominio_projecao_sexo_idade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "quantidade_pessoas_domicilio",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "numero_ordem_pessoa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "condicao_no_domicilio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "sexo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "dia_nascimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "mes_nascimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ano_nascimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "idade_anos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "cor_ou_raca",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "sabe_ler_escrever",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "frequenta_escola",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "rede_escola_frequentada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3003_curso_frequenta",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "curso_frequentado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3004_duracao_curso_frequenta",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3005_curso_frequenta_seriado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3005a_curso_frequenta_organizado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ano_serie_frequentado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3006a_etapa_ensino_fundamental_frequenta",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3007_ja_concluiu_algum_outro_curso",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3008_anteriormente_frequentou_escola",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3009_curso_mais_elevado_frequentou_anteriormente",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "curso_mais_elevado_frequentado_anteriormente",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3010_duracao_curso_frequentou_anteriormente",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3011_curso_frequentou_anteriormente_seriado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3011a_curso_frequentou_organizado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3012_concluiu_aprovacao_pelo_menos_primeira",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "ultimo_ano_serie_concluido",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3013a_etapa_ensino_fundamental_frequentou",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v3013b_concluiu_anos_iniciais_curso_frequentou",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "concluiu_curso_frequentado_anteriormente",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4001_trabalhou_estagiou_durante_pelo_menos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4002_trabalhou_estagiou_durante_pelo_menos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4003_algum_bico_trabalhou_alguma_atividade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4004_ajudou_durante_pelo_menos_1",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4005_algum_trabalho_remunerado_estava_temporariamente",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4006_motivo_estava_afastado_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4006a_motivo_estava_afastado_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4007_durante_tempo_afastamento_continuou_receber",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4008_ultimo_quanto_tempo_estava_afastado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40081_tempo_estava_afastado_1_mes",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v40082_tempo_estava_afastado_1_ano",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v40083_tempo_estava_afastado_02_anos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "quantidade_trabalhos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_ocupacao_trabalho_principal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4012_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40121_trabalhador_nao_remunerado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_atividade_trabalho_principal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40132_secao_atividade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40132a_secao_atividade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4014_trabalho_area",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4015_teve_ajuda_trabalho_pelo_menos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40151_quantos_trabalhadores_nao_remunerados",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v401511_1_5_trabalhadores_nao_remunerados",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v401512_6_10_trabalhadores_nao_remunerados",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4016_quantos_empregados_trabalhavam_negocio_empresa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40161_1_5_empregados",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40162_6_10_empregados",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40163_11_50_empregados",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4017_pelo_menos_socio_trabalhava_negocio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40171_quantos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v401711_1_5_socios",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4018_contando_quantas_pessoas_trabalhavam_negocio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40181_1_5_pessoas",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40182_6_10_pessoas",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40183_11_50_pessoas",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4019_negocio_empresa_registrado_cadastro_nacional",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4020_tipo_local_funcionava_negocio_empresa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4021_exercia_trabalho_estabelecimento_negocio_empresa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4022_entao_onde_exercia_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4024_30_prestava_servico_domestico_mais",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4025_trabalho_contratado_como_empregado_temporario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4026_contratado_somente_pessoa_responsavel_pelo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4027_contratado_somente_intermediario_empresa_empreiteira",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4028_trabalho_servidor_publico_estatutario_federal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "carteira_trabalho_assinada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "contribuinte_previdencia_trabalho_principal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4033_rendimento_bruto_mensal_trabalho_variavel",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40331_trabalho_rendimento_retirada_dinheiro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v403311_numero_faixa_rendimento_retirada_dinheiro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_habitual_dinheiro_trabalho_principal",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "v40332_trabalho_rendimento_retirada_produtos_mercadorias",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v403321_numero_faixa_rendimento_retirada_produtos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_habitual_produtos_trabalho_principal",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "v40333_trabalho_rendimento_retirada_somente_beneficios",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v403331_tipo_rendimento_retirada_beneficios_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4034_rendimento_bruto_recebeu_trabalho_mes",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40341_recebeu_trabalho_rendimento_retirada_dinheiro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v403411_numero_faixa_rendimento_retirada_dinheiro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_efetivo_dinheiro_trabalho_principal",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "v40342_recebeu_trabalho_mes_rendimento_retirada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v403421_numero_faixa_rendimento_retirada_produtos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_efetivo_produtos_trabalho_principal",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "horas_habituais_trabalho_principal",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "horas_efetivas_trabalho_principal",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v4040_ate_ultimo_quanto_tempo_estava",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40401_quanto_tempo_estava_trabalho_1",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v40402_quanto_tempo_estava_trabalho_1",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v40403_quanto_tempo_estava_trabalho_2",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "codigo_ocupacao_trabalho_secundario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4043_trabalho_secundario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40431_trabalhador_familiar_nao_remunerado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_atividade_trabalho_secundario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4045_trabalho_area",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4046_negocio_empresa_registrado_cadastro_nacional",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4047_trabalho_secundario_funcionario_publico_estatutario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4048_trabalho_secundario_carteira_trabalho_assinada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4049_contribuinte_instituto_previdencia_trabalho_secundario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4050_rendimento_bruto_mensal_trabalho_secundario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40501_trabalho_secundario_rendimento_retirada_dinheiro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405011_numero_faixa_rendimento_retirada_dinheiro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_habitual_dinheiro_trabalho_secundario",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "v40502_trabalho_secundario_rendimento_retirada_produtos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405021_numero_faixa_rendimento_retirada_produtos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_habitual_produtos_trabalho_secundario",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "v40503_trabalho_secundario_rendimento_retirada_somente",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405031_tipo_rendimento_retirada_beneficios_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4051_rendimento_bruto_recebeu_trabalho_secundario",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40511_recebeu_trabalho_secundario_rendimento_retirada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405111_numero_faixa_rendimento_retirada_dinheiro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_efetivo_dinheiro_trabalho_secundario",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "v40512_recebeu_trabalho_secundario_mes_rendimento",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405121_numero_faixa_rendimento_retirada_produtos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_efetivo_produtos_trabalho_secundario",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "horas_habituais_trabalho_secundario",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "horas_efetivas_trabalho_secundario",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v4057_contribuinte_instituto_previdencia_s_outro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4058_rendimento_bruto_mensal_s_outro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40581_s_outro_s_trabalho_s",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405811_numero_faixa_rendimento_retirada_dinheiro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_habitual_dinheiro_outros_trabalhos",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "v40582_s_outro_s_trabalho_s",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405821_numero_faixa_rendimento_retirada_produtos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_habitual_produtos_outros_trabalhos",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "v40583_s_outro_s_trabalho_s",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405831_tipo_rendimento_retirada_beneficios_s",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40584_nao_remunerado_s_outro_s",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4059_rendimento_bruto_recebeu_s_outro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40591_recebeu_s_outro_s_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405911_numero_faixa_rendimento_retirada_dinheiro",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_efetivo_dinheiro_outros_trabalhos",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "v40592_recebeu_s_outro_s_trabalhos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v405921_numero_faixa_rendimento_retirada_produtos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_efetivo_produtos_outros_trabalhos",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "horas_habituais_outros_trabalhos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "horas_efetivas_outros_trabalhos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v4063_gostaria_trabalhar_mais_horas_soma",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4063a_gostaria_trabalhar_mais_horas_soma",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4064_mes_estaria_disponivel_trabalhar_mais",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4064a_mes_estaria_disponivel_trabalhar_mais",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4071_30_tomou_alguma_providencia_conseguir",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4072_30_principal_providencia_tomou_conseguir",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4072a_30_principal_providencia_tomou_conseguir",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4073_embora_nao_tenha_tomado_providencia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4074_principal_motivo_nao_ter_tomado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4074a_principal_motivo_nao_ter_tomado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4075a_quanto_tempo_depois_ultimo_ira",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4075a1_numero_meses_comecar_trabalho_conseguiu",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4076_ate_ultimo_quanto_tempo_estava",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v40761_quanto_tempo_vinha_procurando_trabalho",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v40762_quanto_tempo_vinha_procurando_trabalho",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v40763_quanto_tempo_vinha_procurando_trabalho",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "v4077_se_tivesse_conseguido_trabalho_poderia",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4078_principal_motivo_nao_querer_poder",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4078a_principal_motivo_nao_querer_poder",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "v4082_captacao_358_trabalhou_pelo_menos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "condicao_no_domicilio_agregada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "quantidade_componentes_domicilio",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "especie_unidade_domestica",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "faixa_etaria_calibracao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "nivel_instrucao_mais_elevado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "anos_de_estudo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "grupo_anos_de_estudo",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "condicao_forca_de_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "condicao_de_ocupacao",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "forca_de_trabalho_potencial",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "subocupacao_horas_efetivas",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "subocupacao_horas_habituais",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "desalentado",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "posicao_ocupacao_trabalho_principal_agregada",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "posicao_ocupacao_trabalho_principal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "posicao_ocupacao_categoria_emprego",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "grupamento_atividade_trabalho_principal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "grupamento_ocupacional_trabalho_principal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "contribuicao_previdencia_qualquer_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "faixa_horas_habituais_todos_trabalhos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "faixa_horas_efetivas_todos_trabalhos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "tipo_remuneracao_habitual_trabalho_principal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_habitual_trabalho_principal",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_efetivo_trabalho_principal",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "tipo_remuneracao_habitual_todos_trabalhos",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_habitual_todos_trabalhos",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "valor_rendimento_efetivo_todos_trabalhos",
+      "tipos": [
+        "decimal128(12, 2)"
+      ]
+    },
+    {
+      "nome": "motivo_nao_procura_trabalho_vd4023",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "motivo_nao_procura_trabalho",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "horas_habituais_todos_trabalhos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "horas_efetivas_trabalho_principal_derivada",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "horas_efetivas_trabalho_secundario_derivada",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "horas_efetivas_outros_trabalhos_derivada",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "horas_efetivas_todos_trabalhos",
+      "tipos": [
+        "int32"
+      ]
+    },
+    {
+      "nome": "faixa_horas_habituais_trabalho_principal",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "faixa_horas_efetivas_trabalho_principal",
+      "tipos": [
+        "string"
+      ]
+    }
+  ],
+  "arquivos": 1
+}
