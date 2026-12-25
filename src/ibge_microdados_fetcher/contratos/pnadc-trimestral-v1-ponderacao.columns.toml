@@ -1,0 +1,120 @@
+# Contrato de colunas do dataset ibge-microdados/pnadc-trimestral-v1-ponderacao: ponderação anterior (chave da pessoa, desenho e pesos amostrais).
+# Lido por ibge_microdados_fetcher.lake.contrato(). Derivado de pnadc-trimestral.columns.toml
+# por scripts/derivar_contratos_v1.py (as mesmas colunas, o mesmo tipo e a mesma
+# limpeza: o acervo da ponderação anterior tem o leiaute da série atual).
+# A chave da pessoa no trimestre é (codigo_upa, numero_selecao_domicilio, painel,
+# numero_ordem_pessoa); é ela que junta esta ponderação à da série atual.
+# colunas_extras = "erro": uma variável nova no leiaute derruba a conversão em
+# vez de sumir (a quebra de leiaute tem de ser vista e declarada).
+
+[dataset]
+id = "pnadc-trimestral-v1-ponderacao"
+contract_version = 1
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_uf"
+nome_na_fonte = ["uf"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Unidade da Federação. Período: 1º tri/2012 - atual. 27 categorias (ver o dicionário oficial)."
+
+[[coluna]]
+nome = "codigo_upa"
+nome_na_fonte = ["upa"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Unidade Primária de Amostragem (UPA). Período: 1º tri/2012 - atual. Categorias: UF (2) + Número Sequencial (6) + DV (1)."
+
+[[coluna]]
+nome = "codigo_estrato"
+nome_na_fonte = ["estrato"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Variável ESTRATO da PNAD Contínua. Período: 1º tri/2012 - atual. Categorias: As 2 primeiras posições representam o código da Unidade da Federação."
+
+[[coluna]]
+nome = "numero_selecao_domicilio"
+nome_na_fonte = ["v1008"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Número de seleção do domicílio. Período: 1º tri/2012 - atual. Categorias: 01 a 14 = Número do domicílio."
+
+[[coluna]]
+nome = "painel"
+nome_na_fonte = ["v1014"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Painel. Período: 1º tri/2012 - atual. Categorias: 01 a 99 = Grupo de amostra."
+
+[[coluna]]
+nome = "peso_sem_calibracao"
+nome_na_fonte = ["v1027"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista sem calibração pela projeção de população."
+
+[[coluna]]
+nome = "peso_com_calibracao"
+nome_na_fonte = ["v1028"]
+tipo = "float64"
+separador_decimal = "."
+obrigatoria = false
+descricao = "Peso do domicílio e das pessoas. Período: 1º tri/2012 - atual. Categorias: 6 dígitos e 8 casas decimais = Peso trimestral com correção de não entrevista com calibração pela projeção de população."
+
+[[coluna]]
+nome = "projecao_populacao_niveis_geograficos"
+nome_na_fonte = ["v1029"]
+tipo = "int64"
+obrigatoria = false
+descricao = "Projeção da população por níveis geográficos. Período: 1º tri/2012 - atual. Categorias: Projeção da população do trimestre por níveis geográficos (referência: mês do meio)."
+
+[[coluna]]
+nome = "projecao_populacao_sexo_idade"
+nome_na_fonte = ["v1033"]
+tipo = "int64"
+obrigatoria = false
+descricao = "Projeção da população por sexo e idade. Período: 1º tri/2012 - atual. Categorias: Projeção da população do trimestre por sexo e idade (referência: mês do meio)."
+
+[[coluna]]
+nome = "dominio_projecao_geografico"
+nome_na_fonte = ["posest"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Domínios de projeção geográficos. Período: 1º tri/2012 - atual. Categorias: As 2 primeiras posições representam o código da Unidade da Federação e a última, o tipo de área. UF(2) + V1023(1)."
+
+[[coluna]]
+nome = "dominio_projecao_sexo_idade"
+nome_na_fonte = ["posest_sxi"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+descricao = "Domínios de projeção por sexo e idade. Período: 1º tri/2012 - atual. Categorias: A primeira posição representa o sexo (1- Homens; 2-Mulheres) e as 2 últimas representam os grupos etários. Sexo(1) + Idade(2)."
+
+[[coluna]]
+nome = "numero_ordem_pessoa"
+nome_na_fonte = ["v2003"]
+tipo = "string"
+limpeza = "aparar"
+sentinelas = [""]
+obrigatoria = false
+chave_cruzamento = true
+descricao = "Número de ordem. Quesito 3. Período: 1º tri/2012 - atual. Categorias: 01 a 30 = ."

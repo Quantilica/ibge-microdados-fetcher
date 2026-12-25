@@ -280,3 +280,15 @@ def test_zip_do_input_de_teste_tem_o_membro_esperado() -> None:
     with zipfile.ZipFile(io.BytesIO(montar_zip_input())) as zf:
         assert zf.namelist() == ["input_PNADC_trimestral.txt"]
     assert http_date(2026, 11, 18).endswith("GMT")
+
+
+def test_acervo_fechado_nao_e_grupo_de_coleta() -> None:
+    pytest.importorskip("quantilica.analytics")
+    from ibge_microdados_fetcher.catalog import ACERVOS_FECHADOS, GROUPS, resolve_group
+    from ibge_microdados_fetcher.lake import COLECOES
+
+    assert set(ACERVOS_FECHADOS) == {"pnadc-trimestral-v1"}
+    assert not set(ACERVOS_FECHADOS) & set(GROUPS)
+    assert set(ACERVOS_FECHADOS) <= set(COLECOES)  # mas é coleção do conversor
+    with pytest.raises(ValueError, match="acervo fechado"):
+        resolve_group("pnadc-trimestral-v1")

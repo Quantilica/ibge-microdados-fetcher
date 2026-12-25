@@ -10,6 +10,12 @@ e página ``docs/datasets/<grupo>.md``. A R1 traz a PNAD Contínua trimestral:
   variáveis) e ``pnadc-trimestral-pesos`` (os 200 pesos replicados), ver ``lake.py``;
 - ``pnadc-deflatores``: o ZIP de deflatores do rendimento (planilha ``.xls``).
 
+Há ainda uma pasta do bruto **sem grupo de coleta**, o acervo fechado
+``pnadc-trimestral-v1`` (``ACERVOS_FECHADOS``): as versões da PNAD trimestral
+anteriores à reponderação de 15/08/2025, que o servidor não serve mais. Ela não é
+sincronizada, mas é pasta do bruto e coleção do conversor (``lake.COLECOES``): alimenta
+``pnadc-trimestral-v1-ponderacao`` e ``pnadc-trimestral-v1-pesos``.
+
 O Censo 2022 (e as demais pesquisas: POF, PNS, PeNSE, PNAD anual) entra depois como
 outro grupo deste catálogo, com as suas próprias funções de descoberta.
 """
@@ -25,8 +31,10 @@ from .discover import (
     descobrir_leiaute,
     descobrir_trimestres,
 )
+from .renomeacoes import PASTA_V1
 
 __all__ = [
+    "ACERVOS_FECHADOS",
     "BASE_MICRODADOS",
     "DatasetEntry",
     "GROUPS",
@@ -38,6 +46,12 @@ __all__ = [
 
 GRUPO_TRIMESTRAL = "pnadc-trimestral"
 GRUPO_DEFLATORES = "pnadc-deflatores"
+
+#: Pastas do bruto sem origem remota (acervo fechado): pasta -> o que é. Não são
+#: grupos do catálogo: ``list``, ``check`` e ``sync`` não as conhecem.
+ACERVOS_FECHADOS: dict[str, str] = {
+    PASTA_V1: "PNAD Contínua trimestral: acervo da ponderação anterior (v1)",
+}
 
 
 class _Cliente(Protocol):
@@ -69,6 +83,10 @@ def resolve_group(group: str) -> list[str]:
         return [group]
     if group in GROUP_ALIASES:
         return list(GROUP_ALIASES[group])
+    if group in ACERVOS_FECHADOS:
+        raise ValueError(
+            f"{group!r} é um acervo fechado (sem origem remota): não se sincroniza"
+        )
     raise ValueError(f"Grupo desconhecido: {group!r}")
 
 

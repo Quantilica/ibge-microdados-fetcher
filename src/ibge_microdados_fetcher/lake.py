@@ -9,7 +9,16 @@ R1: a PNAD Contínua trimestral, em três datasets do lake.
   (``V1028001`` a ``V1028200``), que ocupam 86 % do registro e por isso ficam à parte
   (a leitura comum não paga por eles); as linhas seguem a mesma ordem do dataset
   principal;
-- ``pnadc-deflatores``: a tabela de deflatores do rendimento (``Deflatores.zip``).
+- ``pnadc-deflatores``: a tabela de deflatores do rendimento (``Deflatores.zip``);
+- ``pnadc-trimestral-v1-ponderacao`` e ``pnadc-trimestral-v1-pesos``: a **ponderação
+  anterior** à reponderação de 15/08/2025, derivada do acervo histórico dos trimestres
+  (2012-T1 a 2023-T3), que fica na pasta própria ``pnadc-trimestral-v1`` do bruto.
+  O primeiro traz a chave da pessoa, o desenho (estrato e pós-estratos) e os pesos
+  amostrais (``V1027``, ``V1028``, ``V1029``, ``V1033``); o segundo, a chave e os 200
+  pesos replicados. É a pasta própria que faz o acervo entrar no lake: o conversor
+  (e a visão do build) só enxergam a versão vigente de cada arquivo, então versões
+  antigas na pasta ``pnadc-trimestral`` nunca chegariam aqui, e a série atual não
+  pode ser substituída por elas (ver ``docs/datasets/pnadc-trimestral-v1.md``).
 
 O bruto do trimestre é um ZIP com um ``.txt`` de largura fixa (3.478 caracteres, CRLF,
 ~2 GB). A conversão extrai o ``.txt`` para a pasta de trabalho (``QUANTILICA_LAKE_
@@ -72,14 +81,18 @@ from ibge_microdados_fetcher.leiaute import (
     escolher_leiaute,
     leiautes_do_bruto,
 )
+from ibge_microdados_fetcher.renomeacoes import PASTA_V1
 
 __all__ = [
     "COLECOES",
     "DATASETS",
     "DEFLATORES",
+    "PASTA_V1",
     "PESOS",
     "SOURCE_ID",
     "TRIMESTRAL",
+    "V1_PESOS",
+    "V1_PONDERACAO",
     "contrato",
     "converter",
     "particoes_do_trimestre",
@@ -93,10 +106,25 @@ CONTRACTS_PACKAGE = "ibge_microdados_fetcher"
 TRIMESTRAL = "pnadc-trimestral"
 PESOS = "pnadc-trimestral-pesos"
 DEFLATORES = "pnadc-deflatores"
-DATASETS = (TRIMESTRAL, PESOS, DEFLATORES)
+# ``PASTA_V1``: pasta do bruto (coleção) da ponderação anterior à de 15/08/2025
+# (acervo histórico); a mesma que a regra de renomeação grava.
+V1_PONDERACAO = "pnadc-trimestral-v1-ponderacao"
+V1_PESOS = "pnadc-trimestral-v1-pesos"
+DATASETS = (TRIMESTRAL, PESOS, DEFLATORES, V1_PONDERACAO, V1_PESOS)
 
 #: Coleções (norma de identificadores, seção 4.3): pasta do bruto -> datasets do lake.
-COLECOES: dict[str, tuple[str, ...]] = {TRIMESTRAL: (TRIMESTRAL, PESOS)}
+COLECOES: dict[str, tuple[str, ...]] = {
+    TRIMESTRAL: (TRIMESTRAL, PESOS),
+    PASTA_V1: (V1_PONDERACAO, V1_PESOS),
+}
+
+#: Pasta do bruto de cada dataset de trimestre.
+_PASTA_DO_DATASET: dict[str, str] = {
+    TRIMESTRAL: TRIMESTRAL,
+    PESOS: TRIMESTRAL,
+    V1_PONDERACAO: PASTA_V1,
+    V1_PESOS: PASTA_V1,
+}
 
 #: Sobe quando o que o conversor grava muda sem que o contrato mude.
 CONVERTER_REVISION = 1
@@ -104,7 +132,15 @@ CONVERTER_REVISION = 1
 _PESO_REPLICADO = re.compile(r"^v1028\d{3}$")
 #: Campos que identificam a pessoa no trimestre (chave do dataset de pesos).
 _CHAVE_PESOS = ("upa", "v1008", "v1014", "v2003")
-_ARQUIVO_TRIMESTRE = re.compile(r"^pnadc-trimestral_(\d{4})-T([1-4])$")
+#: Os campos do dataset ``pnadc-trimestral-v1-ponderacao``: a chave da pessoa, a UF, o
+#: desenho da amostra (estrato e pós-estratos) e os pesos amostrais.
+_CAMPOS_PONDERACAO = frozenset(
+    (*_CHAVE_PESOS, "uf", "estrato", "posest", "posest_sxi")
+    + ("v1027", "v1028", "v1029", "v1033")
+)
+_ARQUIVO_TRIMESTRE = re.compile(
+    rf"^(?P<pasta>{TRIMESTRAL}|{PASTA_V1})_(?P<ano>\d{{4}})-T(?P<tri>[1-4])$"
+)
 _RAW_SUFFIXES = frozenset({".zip"})
 
 #: Memória e threads do DuckDB na leitura do ``.txt`` (a conversão corre ao lado de
@@ -127,7 +163,8 @@ def contrato(dataset_id: str) -> DataContract:
 def particoes_do_trimestre(path: Path | str) -> dict[str, str | int | None]:
     """``ano`` e ``trimestre`` (``T1``..``T4``) do nome do ZIP bruto do trimestre.
 
-    O nome é o da convenção do bruto (``pnadc-trimestral_2026-T3@20261118.zip``).
+    O nome é o da convenção do bruto (``pnadc-trimestral_2026-T3@20261118.zip``; o
+    acervo da ponderação anterior leva o prefixo ``pnadc-trimestral-v1``).
 
     Raises:
         LakeError: O nome não segue a convenção.
@@ -137,9 +174,9 @@ def particoes_do_trimestre(path: Path | str) -> dict[str, str | int | None]:
     if achado is None:
         raise LakeError(
             f"{Path(path).name}: nome fora da convenção "
-            "(esperava pnadc-trimestral_AAAA-T<1-4>@carimbo.zip)"
+            "(esperava pnadc-trimestral[-v1]_AAAA-T<1-4>@carimbo.zip)"
         )
-    return {"ano": int(achado[1]), "trimestre": f"T{achado[2]}"}
+    return {"ano": int(achado["ano"]), "trimestre": f"T{achado['tri']}"}
 
 
 # --- leitura do .txt de largura fixa ---------------------------------------------
@@ -245,10 +282,12 @@ def _ler_campos(txt: Path, campos: list[Any], trabalho: Path) -> pl.LazyFrame:
 
 
 def _campos_do_dataset(dataset_id: str, leiaute: Leiaute) -> list[Any]:
-    if dataset_id == PESOS:
+    if dataset_id in (PESOS, V1_PESOS):
         chaves = [c for c in leiaute.campos if c.name in _CHAVE_PESOS]
         replicados = [c for c in leiaute.campos if _PESO_REPLICADO.match(c.name)]
         return [*chaves, *replicados]
+    if dataset_id == V1_PONDERACAO:
+        return [c for c in leiaute.campos if c.name in _CAMPOS_PONDERACAO]
     return [c for c in leiaute.campos if not _PESO_REPLICADO.match(c.name)]
 
 
@@ -280,17 +319,31 @@ def _writer(
     )
 
 
-def _zips(pasta: Path) -> list[Path]:
+def _confere_pasta(zip_path: Path, pasta: str) -> None:
+    """O prefixo do arquivo é o da pasta onde ele está (norma: prefixo = pasta)."""
+    prefixo = file_key(zip_path.name).split("_", 1)[0]
+    if prefixo != pasta:
+        raise LakeError(
+            f"{zip_path.name}: o prefixo {prefixo!r} não é o da pasta {pasta!r}"
+        )
+
+
+def _arquivos(pasta: Path, sufixos: frozenset[str] | None = None) -> list[Path]:
+    """Os arquivos de dado de ``pasta`` (sem sidecar nem oculto), do ``sufixos``."""
     if not pasta.is_dir():
         return []
     return sorted(
         p
         for p in pasta.rglob("*")
         if p.is_file()
-        and p.suffix.lower() in _RAW_SUFFIXES
+        and (sufixos is None or p.suffix.lower() in sufixos)
         and not p.name.endswith(".manifest.json")
         and not p.name.startswith(".")
     )
+
+
+def _zips(pasta: Path) -> list[Path]:
+    return _arquivos(pasta, _RAW_SUFFIXES)
 
 
 class IbgeMicrodadosLakeConverter:
@@ -326,9 +379,12 @@ class IbgeMicrodadosLakeConverter:
                 resultado.errors.append(f"dataset desconhecido: {nome}")
         pedidos = [nome for nome in pedidos if nome in DATASETS]
         opcoes = {"force": force, "if_converter_older": if_converter_older}
-        trimestrais = [d for d in pedidos if d in (TRIMESTRAL, PESOS)]
-        if trimestrais:
-            self._converter_trimestres(entrada, lake, trimestrais, resultado, opcoes)
+        for pasta in (TRIMESTRAL, PASTA_V1):
+            trimestrais = [d for d in pedidos if _PASTA_DO_DATASET.get(d) == pasta]
+            if trimestrais:
+                self._converter_trimestres(
+                    entrada, lake, pasta, trimestrais, resultado, opcoes
+                )
         if DEFLATORES in pedidos:
             self._converter_deflatores(entrada, lake, resultado, opcoes)
         return resultado
@@ -339,11 +395,12 @@ class IbgeMicrodadosLakeConverter:
         self,
         entrada: Path,
         lake: Path,
+        pasta: str,
         datasets: list[str],
         resultado: ConvertResult,
         opcoes: dict[str, Any],
     ) -> None:
-        zips = select_current(_zips(entrada / TRIMESTRAL))
+        zips = select_current(_zips(entrada / pasta))
         if not zips:
             return
         escritores = {
@@ -354,6 +411,7 @@ class IbgeMicrodadosLakeConverter:
         for zip_path in zips:
             try:
                 particoes = particoes_do_trimestre(zip_path)
+                _confere_pasta(zip_path, pasta)
                 pendentes = [
                     d
                     for d in datasets
@@ -476,7 +534,11 @@ class IbgeMicrodadosLakeConverter:
         """O que cada arquivo bruto vira: dataset, ou o motivo de não virar."""
         raiz = Path(input_dir)
         planejado: list[Planned] = []
-        for pasta, dataset in ((TRIMESTRAL, TRIMESTRAL), (DEFLATORES, DEFLATORES)):
+        for pasta, dataset in (
+            (TRIMESTRAL, TRIMESTRAL),
+            (PASTA_V1, V1_PONDERACAO),
+            (DEFLATORES, DEFLATORES),
+        ):
             arquivos = _zips(raiz / pasta)
             vigentes = set(select_current(arquivos))
             planejado.extend(
@@ -485,8 +547,11 @@ class IbgeMicrodadosLakeConverter:
                 else Planned(p, skip_reason="superado")
                 for p in arquivos
             )
+        # Os documentos oficiais (o ``input`` e o dicionário, e os PDFs e planilhas do
+        # acervo) não são tabelas: ficam no inventário como ``nao_tabular``.
         planejado.extend(
-            Planned(p, skip_reason="nao_tabular") for p in _zips(raiz / PASTA_LEIAUTE)
+            Planned(p, skip_reason="nao_tabular")
+            for p in _arquivos(raiz / PASTA_LEIAUTE)
         )
         return planejado
 

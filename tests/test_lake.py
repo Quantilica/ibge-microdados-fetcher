@@ -28,6 +28,8 @@ from ibge_microdados_fetcher.lake import (  # noqa: E402
     PESOS,
     SOURCE_ID,
     TRIMESTRAL,
+    V1_PESOS,
+    V1_PONDERACAO,
     contrato,
     converter,
     particoes_do_trimestre,
@@ -59,7 +61,15 @@ def converter_t3(escrever_bruto, tmp_path: Path):
 
 def test_converter_metadata() -> None:
     assert converter.source_id == "ibge-microdados" == SOURCE_ID
-    assert converter.datasets() == list(DATASETS) == [TRIMESTRAL, PESOS, DEFLATORES]
+    assert converter.datasets() == list(DATASETS)
+    # A série atual e a ponderação anterior (v1) são datasets separados.
+    assert list(DATASETS) == [
+        TRIMESTRAL,
+        PESOS,
+        DEFLATORES,
+        V1_PONDERACAO,
+        V1_PESOS,
+    ]
 
 
 def test_converter_empty_dir(tmp_path: Path) -> None:
@@ -70,13 +80,24 @@ def test_converter_empty_dir(tmp_path: Path) -> None:
 
 
 def test_pastas_do_bruto_e_datasets_do_lake_se_ligam() -> None:
-    """``pnadc-trimestral`` é a coleção (principal e ``-pesos``); deflatores, 1:1."""
-    pastas = {"pnadc-trimestral", "pnadc-deflatores"}
-    assert pastas == {e["group"] for e in _catalogo()}
+    """Duas coleções (``pnadc-trimestral`` e a ``-v1``, de ponderação anterior)."""
+    sincronizadas = {"pnadc-trimestral", "pnadc-deflatores"}
+    assert sincronizadas == {e["group"] for e in _catalogo()}
+    # A pasta ``pnadc-trimestral-v1`` não é sincronizada (o IBGE não a serve mais): é
+    # um acervo fechado, mas é pasta do bruto e se liga aos seus dois datasets.
+    pastas = {*sincronizadas, "pnadc-trimestral-v1"}
     problemas = identifiers.check_lake_linkage(
         pastas, converter.datasets(), collections=COLECOES, strict=True
     )
     assert problemas == []
+    for dataset in converter.datasets():
+        colecao = next((c for c, ds in COLECOES.items() if dataset in ds), None)
+        assert (
+            identifiers.check_dataset_id(
+                dataset, source_id=SOURCE_ID, collection=colecao, strict=True
+            )
+            == []
+        ), dataset
 
 
 def _catalogo() -> list[dict]:
@@ -250,6 +271,7 @@ def test_dois_trimestres_de_eras_diferentes(escrever_bruto, tmp_path: Path) -> N
 
 
 def test_check_dataset_aprova_os_tres_datasets(escrever_bruto, tmp_path: Path) -> None:
+    """Série atual: os três datasets (a ponderação v1 tem o teste dela)."""
     raiz = escrever_bruto(T3_2023)
     deflatores = raiz / "pnadc-deflatores"
     deflatores.mkdir()
@@ -265,7 +287,7 @@ def test_check_dataset_aprova_os_tres_datasets(escrever_bruto, tmp_path: Path) -
     res = converter.convert(raiz, lake)
 
     assert (res.converted, res.errors) == (3, [])
-    for dataset in DATASETS:
+    for dataset in (TRIMESTRAL, PESOS, DEFLATORES):
         assert check_dataset(lake / SOURCE_ID / dataset) == [], dataset
     tabela = pl.read_parquet(lake / SOURCE_ID / DEFLATORES / f"{DEFLATORES}.parquet")
     assert tabela.height == 12  # as 12 linhas de dados do recorte da planilha

@@ -90,7 +90,9 @@ def leiautes_do_bruto(raiz: Path) -> list[Leiaute]:
     if not pasta.is_dir():
         return []
     leiautes: list[Leiaute] = []
-    for caminho in sorted(pasta.glob("*.zip"), reverse=True):
+    # Só o ZIP do dicionário e do input: ``_documentacao/pnadc-trimestral`` guarda
+    # também os PDFs e planilhas do acervo.
+    for caminho in sorted(pasta.glob("*dicionario-e-input@*.zip"), reverse=True):
         achado = _CARIMBO.search(caminho.name)
         versao = achado[1] if achado else caminho.stem
         with zipfile.ZipFile(caminho) as zf:
