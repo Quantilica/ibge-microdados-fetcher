@@ -1,8 +1,8 @@
 # Microdados do IBGE (`ibge-microdados`)
 
-O `ibge-microdados-fetcher` coleta os **microdados** do IBGE e os converte para o lake em Parquet. A R1 traz a **PNAD Contínua trimestral**; o Censo 2022 (amostra) e as demais pesquisas entram depois como outros grupos do mesmo catálogo.
+O `ibge-microdados-fetcher` coleta os **microdados** do IBGE e os converte para o lake em Parquet. A versão atual traz a **PNAD Contínua trimestral**; o Censo 2022 (amostra) e as demais pesquisas entram depois como outros grupos do mesmo catálogo.
 
-## O que é R1 e o que fica para a R2
+## O que esta versão traz e o que fica para depois
 
 | Dataset | O que é | Origem | Período | Página |
 |---|---|---|---|---|
@@ -16,13 +16,13 @@ O `ibge-microdados-fetcher` coleta os **microdados** do IBGE e os converte para 
 
 **Coleção `pnadc-trimestral-v1` (acervo fechado).** O IBGE reponderou a série em 15/08/2025; as versões anteriores, recuperadas de uma cópia antiga, ficam em `pnadc-trimestral-v1/` (página do acervo: [pnadc-trimestral-v1](datasets/pnadc-trimestral-v1.md)) e alimentam os dois datasets `pnadc-trimestral-v1-*`, para comparar os pesos de antes e de depois pela chave da pessoa. A correspondência entre os nomes antigos dos arquivos e os da convenção está na página do acervo.
 
-**Fica para a R2:**
+**Fica para versões futuras:**
 
 - PNAD Contínua anual por visita (o leiaute muda por ano: 435 a 545 variáveis);
 - POF 2017-18 (`Dados_20230713.zip`), PNS 2013 e 2019, PeNSE 2024;
 - Censo 2022, amostra (um ZIP por UF, publicado em 14/09/2026), no mesmo repositório, como outro grupo;
 - os rótulos das categorias (só existem no `.xls` do dicionário; a descrição da coluna as resume) e os documentos em PDF e `.xls` (estrutura de ocupação e atividade, definição das variáveis derivadas);
-- nomes descritivos para todas as perguntas do questionário (a R1 nomeia identificação, demografia e derivadas; as demais levam o código da fonte).
+- nomes descritivos para todas as perguntas do questionário (a versão atual nomeia identificação, demografia e derivadas; as demais levam o código da fonte).
 
 O Censo Agropecuário não tem microdados públicos e não faz parte deste fetcher.
 

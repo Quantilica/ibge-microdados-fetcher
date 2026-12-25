@@ -1,7 +1,7 @@
 """Catálogo do ibge-microdados-fetcher, organizado por grupos de pesquisa.
 
 Cada grupo é um ``dataset_id`` (norma de identificadores): pasta do bruto, pasta do lake
-e página ``docs/datasets/<grupo>.md``. A R1 traz a PNAD Contínua trimestral:
+e página ``docs/datasets/<grupo>.md``. O catálogo traz a PNAD Contínua trimestral:
 
 - ``pnadc-trimestral``: os ZIPs trimestrais de microdados, **descobertos na listagem**
   do FTP do IBGE (sem ano final no código), mais o dicionário e o ``input`` (leiaute),

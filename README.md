@@ -60,7 +60,7 @@ quantilica ibge-microdados convert -i /data/ibge-microdados -o /data/lake
 
 ## Grupos e datasets
 
-O catálogo é organizado por grupos de pesquisa. A R1 traz a **PNAD Contínua trimestral**:
+O catálogo é organizado por grupos de pesquisa. A versão atual traz a **PNAD Contínua trimestral**:
 
 | Grupo | Datasets no lake | O que é |
 |---|---|---|

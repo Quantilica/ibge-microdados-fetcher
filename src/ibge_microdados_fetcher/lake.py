@@ -1,6 +1,6 @@
 """Universal Hive Parquet Lake converter for ibge-microdados-fetcher.
 
-R1: a PNAD Contínua trimestral, em três datasets do lake.
+A PNAD Contínua trimestral, em cinco datasets do lake.
 
 - ``pnadc-trimestral``: uma linha por pessoa e trimestre, com as 220 variáveis que não
   são pesos replicados (identificação, demografia, educação, trabalho, rendimento e as
