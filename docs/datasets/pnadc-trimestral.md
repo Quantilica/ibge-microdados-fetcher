@@ -15,12 +15,50 @@ dataset:
   formato_bruto: "ZIP com um .txt de largura fixa (3.478 caracteres por registro, CRLF, ~2 GB descomprimido); leiaute no input SAS; número com ponto decimal explícito e branco como nulo"
   lake: {estado: convertido, particoes: [ano, trimestre], chave: [codigo_upa, numero_selecao_domicilio, painel, numero_ordem_pessoa], colunas: 219}
   unidades_de_medida:
+    numero_trimestre: "trimestre (1 a 4)"
+    peso_sem_calibracao: "pessoas representadas (peso)"
+    peso_com_calibracao: "pessoas representadas (peso)"
+    projecao_populacao_niveis_geograficos: "pessoas (projeção da população)"
+    projecao_populacao_sexo_idade: "pessoas (projeção da população)"
+    quantidade_pessoas_domicilio: "pessoas"
+    idade_anos: "anos"
+    v40081_tempo_estava_afastado_1_mes: "tempo, na unidade da faixa descrita na coluna"
+    v40082_tempo_estava_afastado_1_ano: "tempo, na unidade da faixa descrita na coluna"
+    v40083_tempo_estava_afastado_02_anos: "tempo, na unidade da faixa descrita na coluna"
+    valor_rendimento_habitual_dinheiro_trabalho_principal: "R$"
+    valor_rendimento_habitual_produtos_trabalho_principal: "R$"
+    valor_rendimento_efetivo_dinheiro_trabalho_principal: "R$"
+    valor_rendimento_efetivo_produtos_trabalho_principal: "R$"
+    horas_habituais_trabalho_principal: "horas por semana"
+    horas_efetivas_trabalho_principal: "horas por semana"
+    v40401_quanto_tempo_estava_trabalho_1: "tempo, na unidade da faixa descrita na coluna"
+    v40402_quanto_tempo_estava_trabalho_1: "tempo, na unidade da faixa descrita na coluna"
+    v40403_quanto_tempo_estava_trabalho_2: "tempo, na unidade da faixa descrita na coluna"
+    valor_rendimento_habitual_dinheiro_trabalho_secundario: "R$"
+    valor_rendimento_habitual_produtos_trabalho_secundario: "R$"
+    valor_rendimento_efetivo_dinheiro_trabalho_secundario: "R$"
+    valor_rendimento_efetivo_produtos_trabalho_secundario: "R$"
+    horas_habituais_trabalho_secundario: "horas por semana"
+    horas_efetivas_trabalho_secundario: "horas por semana"
+    valor_rendimento_habitual_dinheiro_outros_trabalhos: "R$"
+    valor_rendimento_habitual_produtos_outros_trabalhos: "R$"
+    valor_rendimento_efetivo_dinheiro_outros_trabalhos: "R$"
+    valor_rendimento_efetivo_produtos_outros_trabalhos: "R$"
+    horas_habituais_outros_trabalhos: "horas por semana"
+    horas_efetivas_outros_trabalhos: "horas por semana"
+    v40761_quanto_tempo_vinha_procurando_trabalho: "tempo, na unidade da faixa descrita na coluna"
+    v40762_quanto_tempo_vinha_procurando_trabalho: "tempo, na unidade da faixa descrita na coluna"
+    v40763_quanto_tempo_vinha_procurando_trabalho: "tempo, na unidade da faixa descrita na coluna"
+    quantidade_componentes_domicilio: "pessoas"
     valor_rendimento_habitual_trabalho_principal: "R$"
     valor_rendimento_efetivo_trabalho_principal: "R$"
     valor_rendimento_habitual_todos_trabalhos: "R$"
     valor_rendimento_efetivo_todos_trabalhos: "R$"
-    idade_anos: "anos"
     horas_habituais_todos_trabalhos: "horas por semana"
+    horas_efetivas_trabalho_principal_derivada: "horas por semana"
+    horas_efetivas_trabalho_secundario_derivada: "horas por semana"
+    horas_efetivas_outros_trabalhos_derivada: "horas por semana"
+    horas_efetivas_todos_trabalhos: "horas por semana"
   dados_pessoais:
     - coluna: codigo_upa
       categoria: "quase-identificador: unidade primária de amostragem (os dois primeiros dígitos são a UF)"
@@ -72,7 +110,7 @@ Microdados da Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Cont�
 | Partições | `ano`, `trimestre` |
 | Chave | `codigo_upa`, `numero_selecao_domicilio`, `painel`, `numero_ordem_pessoa` |
 | Colunas | 219 |
-| Unidades de medida | `valor_rendimento_habitual_trabalho_principal`: R$; `valor_rendimento_efetivo_trabalho_principal`: R$; `valor_rendimento_habitual_todos_trabalhos`: R$; `valor_rendimento_efetivo_todos_trabalhos`: R$; `idade_anos`: anos; `horas_habituais_todos_trabalhos`: horas por semana |
+| Unidades de medida | `numero_trimestre`: trimestre (1 a 4); `peso_sem_calibracao`: pessoas representadas (peso); `peso_com_calibracao`: pessoas representadas (peso); `projecao_populacao_niveis_geograficos`: pessoas (projeção da população); `projecao_populacao_sexo_idade`: pessoas (projeção da população); `quantidade_pessoas_domicilio`: pessoas; `idade_anos`: anos; `v40081_tempo_estava_afastado_1_mes`: tempo, na unidade da faixa descrita na coluna; `v40082_tempo_estava_afastado_1_ano`: tempo, na unidade da faixa descrita na coluna; `v40083_tempo_estava_afastado_02_anos`: tempo, na unidade da faixa descrita na coluna; `valor_rendimento_habitual_dinheiro_trabalho_principal`: R$; `valor_rendimento_habitual_produtos_trabalho_principal`: R$; `valor_rendimento_efetivo_dinheiro_trabalho_principal`: R$; `valor_rendimento_efetivo_produtos_trabalho_principal`: R$; `horas_habituais_trabalho_principal`: horas por semana; `horas_efetivas_trabalho_principal`: horas por semana; `v40401_quanto_tempo_estava_trabalho_1`: tempo, na unidade da faixa descrita na coluna; `v40402_quanto_tempo_estava_trabalho_1`: tempo, na unidade da faixa descrita na coluna; `v40403_quanto_tempo_estava_trabalho_2`: tempo, na unidade da faixa descrita na coluna; `valor_rendimento_habitual_dinheiro_trabalho_secundario`: R$; `valor_rendimento_habitual_produtos_trabalho_secundario`: R$; `valor_rendimento_efetivo_dinheiro_trabalho_secundario`: R$; `valor_rendimento_efetivo_produtos_trabalho_secundario`: R$; `horas_habituais_trabalho_secundario`: horas por semana; `horas_efetivas_trabalho_secundario`: horas por semana; `valor_rendimento_habitual_dinheiro_outros_trabalhos`: R$; `valor_rendimento_habitual_produtos_outros_trabalhos`: R$; `valor_rendimento_efetivo_dinheiro_outros_trabalhos`: R$; `valor_rendimento_efetivo_produtos_outros_trabalhos`: R$; `horas_habituais_outros_trabalhos`: horas por semana; `horas_efetivas_outros_trabalhos`: horas por semana; `v40761_quanto_tempo_vinha_procurando_trabalho`: tempo, na unidade da faixa descrita na coluna; `v40762_quanto_tempo_vinha_procurando_trabalho`: tempo, na unidade da faixa descrita na coluna; `v40763_quanto_tempo_vinha_procurando_trabalho`: tempo, na unidade da faixa descrita na coluna; `quantidade_componentes_domicilio`: pessoas; `valor_rendimento_habitual_trabalho_principal`: R$; `valor_rendimento_efetivo_trabalho_principal`: R$; `valor_rendimento_habitual_todos_trabalhos`: R$; `valor_rendimento_efetivo_todos_trabalhos`: R$; `horas_habituais_todos_trabalhos`: horas por semana; `horas_efetivas_trabalho_principal_derivada`: horas por semana; `horas_efetivas_trabalho_secundario_derivada`: horas por semana; `horas_efetivas_outros_trabalhos_derivada`: horas por semana; `horas_efetivas_todos_trabalhos`: horas por semana |
 | Dados pessoais | `codigo_upa` (quase-identificador: unidade primária de amostragem (os dois primeiros dígitos são a UF)); `codigo_estrato` (quase-identificador: estrato de amostragem); `numero_selecao_domicilio` (quase-identificador: número do domicílio na UPA); `dia_nascimento` (data de nascimento completa, com o mês e o ano (99 e 9999 quando ignorados)); `mes_nascimento` (data de nascimento completa, com o dia e o ano); `ano_nascimento` (data de nascimento completa, com o dia e o mês) |
 | Eras | 2012-01: leiaute único de 3.478 caracteres e 420 variáveis (220 mais 200 pesos replicados) em todos os trimestres, com as variáveis que não se aplicam ao período em branco (mudança de 17/11/2017); 2022-10: novo input SAS, sem o cabeçalho duplicado; os campos e as posições são os mesmos; 2025-08: quase todos os trimestres reponderados pela projeção da população do Censo 2022 (nota técnica 02/2025): os pesos mudam e os arquivos têm nome com a data de 20250815 até 2024; 2026-03: correção da variável V3006A (nomes com a data de 20260324 em alguns trimestres de 2019, 2020 e 2024) |
 | Revisado em | 2026-12-25 |
