@@ -57,10 +57,11 @@ ibge-microdados = "ibge_microdados_fetcher.plugin:app"
 ibge-microdados = "ibge_microdados_fetcher.lake:converter"
 
 
-# Só quando uma versão muda pasta, prefixo ou dataset_id do que já foi coletado: a regra
-# de renomeação sai na mesma versão (função renomear(caminho) em renomeacoes.py).
-# [project.entry-points."quantilica.renomeacoes"]
-# ibge-microdados = "ibge_microdados_fetcher.renomeacoes:renomear"
+# A regra de renomeação sai na mesma versão que muda pasta, prefixo ou dataset_id do que
+# já foi coletado (função renomear(caminho) em renomeacoes.py). Aqui ela leva o acervo
+# histórico da PNAD trimestral (ponderação anterior a 15/08/2025) para a convenção.
+[project.entry-points."quantilica.renomeacoes"]
+ibge-microdados = "ibge_microdados_fetcher.renomeacoes:renomear"
 
 [dependency-groups]
 dev = [
