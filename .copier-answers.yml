@@ -1,0 +1,18 @@
+_commit: v0.3.1-6-g080d255
+_src_path: https://github.com/Quantilica/fetcher-template.git
+author_email: daniel@dkko.me
+author_name: Komesu, D.K.
+cadencia: quarterly
+description: Coletor e conversor Lake Hive dos microdados do IBGE (PNAD Contínua trimestral)
+domain: ibge-microdados
+dominio: trabalho
+has_lake: true
+homepage: https://www.ibge.gov.br/estatisticas/downloads-estatisticas.html
+licenca: Sem licença declarada; dados públicos pela Lei 12.527/2011 (LAI) e Decreto
+  8.777/2016
+orgao: Instituto Brasileiro de Geografia e Estatística (IBGE)
+package_name: ibge-microdados-fetcher
+package_slug: ibge_microdados_fetcher
+protocol: http
+source_id: ibge-microdados
+source_name: Instituto Brasileiro de Geografia e Estatística (microdados)
