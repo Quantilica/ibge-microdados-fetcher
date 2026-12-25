@@ -55,7 +55,7 @@ quantilica ibge-microdados sync -o /data/ibge-microdados
 quantilica ibge-microdados sync pnadc-deflatores -o /data/ibge-microdados
 
 # Converter o bruto para o Universal Hive Parquet Lake
-quantilica ibge-microdados convert /data/ibge-microdados /data/lake
+quantilica ibge-microdados convert -i /data/ibge-microdados -o /data/lake
 ```
 
 ## Grupos e datasets
