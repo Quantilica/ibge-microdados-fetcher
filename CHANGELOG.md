@@ -5,6 +5,22 @@ Todas as alterações notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+- Regra de renomeação do acervo histórico da PNAD Contínua trimestral (`renomeacoes.py`, entry point `quantilica.renomeacoes`): os 91 ZIPs de 2012-T1 a 2023-T3 (anteriores à reponderação de 15/08/2025, uma a três versões por trimestre) vão de `pnadc-trimestral/<ano>/pnadc_<AAAATT>@<carimbo>.zip` para `pnadc-trimestral-v1/pnadc-trimestral-v1_<AAAA>-T<n>@<carimbo>.zip`; os documentos de `documentacao/` vão para `_documentacao/pnadc-trimestral/` (e os `Deflatores@*.zip` viram versões de `pnadc-deflatores`). O carimbo de cada versão e o `.manifest.json` são preservados; nome que a regra não reconhece é erro. Testada com os nomes reais (107 arquivos de dado, sem colisão).
+- Datasets `pnadc-trimestral-v1-ponderacao` (chave da pessoa, desenho da amostra e pesos amostrais) e `pnadc-trimestral-v1-pesos` (os 200 pesos replicados), da coleção `pnadc-trimestral-v1`: a ponderação anterior à de 15/08/2025, para comparar com a atual pela chave da pessoa. Contratos de colunas tipados derivados dos atuais (`scripts/derivar_contratos_v1.py`) e páginas de documentação.
+- `scripts/simular_migracao.py`: plano de renomeação (dado e manifesto) e vista de links com os nomes novos, sem tocar no acervo, e a tabela de correspondência entre os nomes antigos e os novos na página do acervo.
+- O inventário do conversor lista os documentos de `_documentacao/pnadc-trimestral` (PDFs e planilhas) como `nao_tabular`.
+
+### Alterado
+- A leitura do leiaute (`leiautes_do_bruto`) só considera o ZIP do dicionário e do `input`; os outros documentos da pasta `_documentacao/pnadc-trimestral` não a afetam. A conversão da série atual (`pnadc-trimestral`, `pnadc-trimestral-pesos`, `pnadc-deflatores`) não muda.
+- O conversor confere que o prefixo do ZIP é o da pasta onde ele está.
+- `catalog.ACERVOS_FECHADOS` declara a pasta `pnadc-trimestral-v1` (acervo sem origem remota): não é grupo de coleta, mas é coleção do conversor (`lake.COLECOES`).
+
+### Corrigido
+- `docs/datasets/pnadc-trimestral.md` dava 215,8 milhões como a soma de `peso_com_calibracao` em 2023-T3; esse é o valor da ponderação anterior. Com o ZIP atual do IBGE (15/08/2025) a soma é de 211,2 milhões (conferido num `sync` real de 2023-T3).
+
 ## [0.1.0] - 2026-12-25
 
 ### Adicionado

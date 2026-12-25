@@ -9,8 +9,12 @@ O `ibge-microdados-fetcher` coleta os **microdados** do IBGE e os converte para 
 | `pnadc-trimestral` | Uma linha por pessoa e trimestre, com 220 variáveis | `PNADC_<TT><AAAA>[_<AAAAMMDD>].zip` | 2012-T1 em diante | [pnadc-trimestral](datasets/pnadc-trimestral.md) |
 | `pnadc-trimestral-pesos` | Os 200 pesos replicados, na mesma ordem | o mesmo ZIP | 2012-T1 em diante | [pnadc-trimestral-pesos](datasets/pnadc-trimestral-pesos.md) |
 | `pnadc-deflatores` | Deflatores do rendimento por trimestre móvel e UF | `Deflatores.zip` | 2012 em diante | [pnadc-deflatores](datasets/pnadc-deflatores.md) |
+| `pnadc-trimestral-v1-ponderacao` | A chave da pessoa, o desenho da amostra e os pesos amostrais **antes da reponderação de 15/08/2025** | acervo `pnadc-trimestral-v1/` (não é coletado) | 2012-T1 a 2023-T3 | [pnadc-trimestral-v1-ponderacao](datasets/pnadc-trimestral-v1-ponderacao.md) |
+| `pnadc-trimestral-v1-pesos` | Os 200 pesos replicados da ponderação anterior | o mesmo acervo | 2012-T1 a 2023-T3 | [pnadc-trimestral-v1-pesos](datasets/pnadc-trimestral-v1-pesos.md) |
 
 **Coleção `pnadc-trimestral`.** O ZIP baixado (`pnadc-trimestral/pnadc-trimestral_<AAAA>-T<n>@<AAAAMMDD>.zip`, 130 a 229 MB) alimenta o dataset principal e o dataset de pesos. O dicionário e o `input` (leiaute) vão para `_documentacao/pnadc-trimestral/` e são lidos na conversão. `quantilica ibge-microdados convert --dataset pnadc-trimestral` converte só as 220 variáveis; `--dataset pnadc-trimestral-pesos`, só os pesos.
+
+**Coleção `pnadc-trimestral-v1` (acervo fechado).** O IBGE reponderou a série em 15/08/2025; as versões anteriores, recuperadas de uma cópia antiga, ficam em `pnadc-trimestral-v1/` (página do acervo: [pnadc-trimestral-v1](datasets/pnadc-trimestral-v1.md)) e alimentam os dois datasets `pnadc-trimestral-v1-*`, para comparar os pesos de antes e de depois pela chave da pessoa. A correspondência entre os nomes antigos dos arquivos e os da convenção está na página do acervo.
 
 **Fica para a R2:**
 

@@ -69,9 +69,19 @@ O catálogo é organizado por grupos de pesquisa. A R1 traz a **PNAD Contínua t
 
 O Censo 2022 (amostra), a PNAD anual, a POF, a PNS e a PeNSE entram depois como outros grupos do mesmo catálogo.
 
+### Ponderação anterior (acervo fechado)
+
+O IBGE reponderou quase toda a PNAD Contínua trimestral em 15/08/2025 (projeção do Censo 2022). O acervo das versões **anteriores** (2012-T1 a 2023-T3, recuperado de uma cópia antiga) fica na pasta `pnadc-trimestral-v1/` do bruto, que o `sync` não toca, e vira dois datasets à parte, para comparar os pesos de antes e de depois por pessoa:
+
+| Coleção do bruto | Datasets no lake | O que é |
+|---|---|---|
+| `pnadc-trimestral-v1` | `pnadc-trimestral-v1-ponderacao`, `pnadc-trimestral-v1-pesos` | a chave da pessoa, o desenho da amostra e os pesos amostrais (`V1027`, `V1028`, `V1029`, `V1033`) da ponderação anterior; e os 200 pesos replicados dela |
+
+A chave `(codigo_upa, numero_selecao_domicilio, painel, numero_ordem_pessoa)` mais `ano` e `trimestre` junta cada pessoa de `pnadc-trimestral-v1-*` à de `pnadc-trimestral` e `pnadc-trimestral-pesos`. A pasta própria é o que impede o acervo de ser engolido (ou de engolir) a série atual: o lake só enxerga a versão vigente de cada arquivo. Veja [`docs/datasets/pnadc-trimestral-v1.md`](docs/datasets/pnadc-trimestral-v1.md). Quem já tem o acervo no desenho antigo (`pnadc-trimestral/<ano>/pnadc_<AAAATT>@<carimbo>.zip`) o leva para essa pasta pela regra de renomeação do pacote (`quantilica.renomeacoes`); a tabela de correspondência está na página do acervo.
+
 ## Estrutura do pacote
 
-O pacote nasce com o kit do fetcher: a casca da CLI (`cli.py`), o `convert` do plugin e os testes de molde (`tests/test_kit.py`) vêm de `quantilica-core` (`quantilica.core.standalone`, `quantilica.core.lazy_convert` e `quantilica.core.testing`) e não são copiados para o repositório. O que é da fonte fica aqui: `catalog.py` (grupos) e `discover.py` (a descoberta dos trimestres na listagem do servidor), `plugin.py` (`FetcherInfo`, política de frescor), `storage.py` (nome dos arquivos brutos), `leiaute.py` (o `input` oficial e suas versões), `lake.py` (o conversor) e `contratos/<dataset_id>.columns.toml` (o contrato de colunas tipado de cada dataset). `scripts/gerar_contratos.py` regenera os contratos de colunas a partir do dicionário oficial.
+O pacote nasce com o kit do fetcher: a casca da CLI (`cli.py`), o `convert` do plugin e os testes de molde (`tests/test_kit.py`) vêm de `quantilica-core` (`quantilica.core.standalone`, `quantilica.core.lazy_convert` e `quantilica.core.testing`) e não são copiados para o repositório. O que é da fonte fica aqui: `catalog.py` (grupos) e `discover.py` (a descoberta dos trimestres na listagem do servidor), `plugin.py` (`FetcherInfo`, política de frescor), `storage.py` (nome dos arquivos brutos), `leiaute.py` (o `input` oficial e suas versões), `lake.py` (o conversor) e `contratos/<dataset_id>.columns.toml` (o contrato de colunas tipado de cada dataset). `scripts/gerar_contratos.py` regenera os contratos de colunas a partir do dicionário oficial, e `scripts/derivar_contratos_v1.py` deriva deles os contratos da ponderação anterior. `renomeacoes.py` é a regra de renomeação do bruto (entry point `quantilica.renomeacoes`) que leva o acervo histórico para a convenção, e `scripts/simular_migracao.py` a simula, sem tocar no acervo.
 
 ## Dados e documentação
 

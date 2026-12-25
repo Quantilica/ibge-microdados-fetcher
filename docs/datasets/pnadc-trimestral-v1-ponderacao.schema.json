@@ -1,0 +1,84 @@
+{
+  "fonte": "ibge-microdados",
+  "dataset": "pnadc-trimestral-v1-ponderacao",
+  "gerado_em": "2026-12-25T12:14:48+00:00",
+  "particoes": [
+    "ano",
+    "trimestre"
+  ],
+  "colunas": [
+    {
+      "nome": "codigo_uf",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_upa",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "codigo_estrato",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_selecao_domicilio",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "painel",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "peso_sem_calibracao",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "peso_com_calibracao",
+      "tipos": [
+        "double"
+      ]
+    },
+    {
+      "nome": "projecao_populacao_niveis_geograficos",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "projecao_populacao_sexo_idade",
+      "tipos": [
+        "int64"
+      ]
+    },
+    {
+      "nome": "dominio_projecao_geografico",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "dominio_projecao_sexo_idade",
+      "tipos": [
+        "string"
+      ]
+    },
+    {
+      "nome": "numero_ordem_pessoa",
+      "tipos": [
+        "string"
+      ]
+    }
+  ],
+  "arquivos": 2
+}

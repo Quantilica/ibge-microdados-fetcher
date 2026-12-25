@@ -366,9 +366,9 @@ Microdados da Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Cont�
 
 ## Cuidados de uso
 
-- **Reponderação.** Em 15/08/2025 quase todos os trimestres foram reponderados pela projeção do Censo 2022: os pesos de um trimestre mudam de uma versão para outra, e o lake guarda só a vigente. Não misture, numa série, trimestres de versões de peso diferentes.
+- **Reponderação.** Em 15/08/2025 quase todos os trimestres foram reponderados pela projeção do Censo 2022: os pesos de um trimestre mudam de uma versão para outra, e o lake guarda só a vigente. A ponderação anterior (2012-T1 a 2023-T3) está à parte, em [`pnadc-trimestral-v1-ponderacao`](pnadc-trimestral-v1-ponderacao.md) e [`pnadc-trimestral-v1-pesos`](pnadc-trimestral-v1-pesos.md), para comparar pela chave da pessoa. Não misture, numa série, trimestres de versões de peso diferentes.
 - **Colunas vazias por período.** Uma variável que o IBGE não coleta num período vem em branco: no 2023-T3, por exemplo, 20 variáveis do questionário antigo (`V3003`, `V4006`, `V4072`...) são nulas em todas as linhas. Isso é o dado, não erro de leitura; a descrição de cada coluna traz o período em que a variável existe.
-- **Peso.** Use `peso_com_calibracao` (V1028) nas estimativas. Em 2023-T3 a soma é de 215,8 milhões de pessoas, a população estimada do trimestre.
+- **Peso.** Use `peso_com_calibracao` (V1028) nas estimativas. Em 2023-T3 a soma é de 211,2 milhões de pessoas, a população estimada do trimestre (com a ponderação anterior a 15/08/2025, era de 215,8 milhões: ver [`pnadc-trimestral-v1-ponderacao`](pnadc-trimestral-v1-ponderacao.md)).
 - **Rendimento.** Os valores são nominais, em reais do trimestre; para deflacionar, use `pnadc-deflatores`.
 - **Dados pessoais.** O fetcher espelha o que o IBGE publica: não há nome nem documento, mas há quase-identificadores (UPA, estrato, domicílio) e a data de nascimento completa. Tratamento de exibição é decisão de quem serve o dado.
 
