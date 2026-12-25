@@ -48,7 +48,7 @@ quantilica ibge-microdados list
 # Verificar novos trimestres e republicações (Last-Modified/ETag)
 quantilica ibge-microdados check
 
-# Sincronizar para o diretório local bruto (a PNAD trimestral tem ~200 MB por trimestre)
+# Sincronizar para o diretório local bruto (a PNAD trimestral tem de 130 a 229 MB por trimestre)
 quantilica ibge-microdados sync -o /data/ibge-microdados
 
 # Só os deflatores

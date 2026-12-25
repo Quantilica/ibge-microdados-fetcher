@@ -10,7 +10,7 @@ O `ibge-microdados-fetcher` coleta os **microdados** do IBGE e os converte para 
 | `pnadc-trimestral-pesos` | Os 200 pesos replicados, na mesma ordem | o mesmo ZIP | 2012-T1 em diante | [pnadc-trimestral-pesos](datasets/pnadc-trimestral-pesos.md) |
 | `pnadc-deflatores` | Deflatores do rendimento por trimestre móvel e UF | `Deflatores.zip` | 2012 em diante | [pnadc-deflatores](datasets/pnadc-deflatores.md) |
 
-**Coleção `pnadc-trimestral`.** O ZIP baixado (`pnadc-trimestral/pnadc-trimestral_<AAAA>-T<n>@<AAAAMMDD>.zip`, ~200 MB) alimenta o dataset principal e o dataset de pesos. O dicionário e o `input` (leiaute) vão para `_documentacao/pnadc-trimestral/` e são lidos na conversão. `quantilica ibge-microdados convert --dataset pnadc-trimestral` converte só as 220 variáveis; `--dataset pnadc-trimestral-pesos`, só os pesos.
+**Coleção `pnadc-trimestral`.** O ZIP baixado (`pnadc-trimestral/pnadc-trimestral_<AAAA>-T<n>@<AAAAMMDD>.zip`, 130 a 229 MB) alimenta o dataset principal e o dataset de pesos. O dicionário e o `input` (leiaute) vão para `_documentacao/pnadc-trimestral/` e são lidos na conversão. `quantilica ibge-microdados convert --dataset pnadc-trimestral` converte só as 220 variáveis; `--dataset pnadc-trimestral-pesos`, só os pesos.
 
 **Fica para a R2:**
 
@@ -24,7 +24,7 @@ O Censo Agropecuário não tem microdados públicos e não faz parte deste fetch
 
 ## Como a fonte publica
 
-- **Servidor:** `https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/`, índice Apache (autoindex): uma pasta por ano (`2012/` a `2026/`), a pasta `Documentacao/` e o histórico de atualizações. Em 25/12/2026: 59 ZIPs de trimestre (2012-T1 a 2026-T3), de 200 a 229 MB.
+- **Servidor:** `https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/Trimestral/Microdados/`, índice Apache (autoindex): uma pasta por ano (`2012/` a `2026/`), a pasta `Documentacao/` e o histórico de atualizações. Em 25/12/2026: 59 ZIPs de trimestre (2012-T1 a 2026-T3), de 130 a 229 MB (~12,1 GB no total).
 - **HTTP:** `HEAD` responde 200 com `Last-Modified`, `ETag` (formato `tamanho-mtime`, em hexadecimal) e `Content-Length`; `Range` devolve 206; sem `Transfer-Encoding: chunked`; o `Content-Type` do ZIP é `application/zip`.
 - **Nomes e republicação.** Até 2024, `PNADC_TTAAAA_AAAAMMDD.zip` (a data é a da geração); de 2025 em diante, `PNADC_TTAAAA.zip`. O IBGE reponderou quase todos os trimestres em 15/08/2025 (Censo 2022) e corrigiu alguns em 10/12/2025 e 24/03/2026 (variável V3006A): o trimestre antigo muda de `Last-Modified` e, até 2024, de nome (o nome velho vira 404). O fetcher guarda cada versão com o carimbo do `Last-Modified`.
 - **Formato:** `.txt` de largura fixa, 3.478 caracteres por registro, CRLF, 420 variáveis; número com ponto decimal explícito, branco é nulo; o leiaute é o `input` SAS (`@0001 Ano $4.`), único para todos os trimestres.
